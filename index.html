@@ -1328,8 +1328,8 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: rgba(42, 16, 26, 0.72);
-      backdrop-filter: blur(7px);
+      background: rgba(25, 17, 21, 0.82);
+      backdrop-filter: blur(4px);
     }
 
     .wish-modal.open {
@@ -1453,18 +1453,39 @@
       line-height: 1.55;
     }
 
-    @media (max-width: 360px) {
+    @media (max-width: 480px) {
       .wish-modal {
-        padding: 10px;
+        padding: 0;
       }
 
       .wish-modal-panel {
-        gap: 10px;
-        padding: 14px;
+        width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        gap: 12px;
+        padding: max(14px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
       }
 
       .wish-gallery {
-        min-height: 190px;
+        min-height: 0;
+        max-height: none;
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .wish-photo {
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .wish-photo img {
+        border-radius: 12px;
       }
 
       .wish-gallery-empty {
