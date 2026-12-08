@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Phạm Thị Linh Chi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --bg-outer: #121214;
+      --paper: #faf7f2;
+      --ink: #18181b;
+      --muted: #52525b;
+      --accent: #e11d48;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-outer);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100dvh;
+      overflow: hidden;
+    }
+
+    .serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* ================= CSS MÀN HÌNH ĐĂNG NHẬP ================= */
+    .login-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    /* Class này được JS thêm vào khi nhập đúng MK để ẩn màn hình đăng nhập */
+    .login-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Ảnh nền làm mờ phía sau */
+    .login-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(10px) brightness(0.65);
+      transform: scale(1.08);
+      z-index: 1;
+    }
+
+    .login-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.35);
+      z-index: 2;
+    }
+
+    /* Khung nhập MK ở giữa */
+    .login-box {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      padding: 30px 24px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .login-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      background: #ffe4e6;
+      padding: 5px 12px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+    }
+
+    .login-title {
+      font-size: 26px;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .login-hint {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 20px;
+      word-break: break-word;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid #d4d4d8;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: 1px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .login-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.12);
+    }
+
+    .error-msg {
+      min-height: 18px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .login-submit-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: var(--ink);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .login-submit-btn:hover {
+      background: var(--accent);
+    }
+
+    .login-submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Hiệu ứng rung ngang khi nhập sai MK */
+    .shake {
+      animation: shakeBox 0.35s ease;
+    }
+
+    @keyframes shakeBox {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-8px);
+      }
+
+      50% {
+        transform: translateX(8px);
+      }
+
+      75% {
+        transform: translateX(-5px);
+      }
+    }
+
+    /* ================= CSS KHUNG TẠP CHÍ & TRANG 1 ================= */
+    .magazine-shell {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      max-width: 430px;
+      max-height: 860px;
+      background: var(--paper);
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (min-width: 480px) {
+      .magazine-shell {
+        height: 92dvh;
+        border-radius: 28px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .cover-slide {
+      isolation: isolate;
+      color: #ffffff;
+      background-color: var(--pink-cream);
+    }
+
+    .cover-slide::before {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      z-index: -1;
+      background: url("anh1.jpg") center / cover no-repeat;
+      filter: blur(8px) brightness(0.55);
+    }
+
+    .cover-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: brightness(0.82);
+    }
+
+    .cover-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg,
+          rgba(0, 0, 0, 0.58) 0%,
+          rgba(0, 0, 0, 0.06) 42%,
+          rgba(0, 0, 0, 0.9) 100%);
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 5;
+      height: 100%;
+      padding: 36px 24px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .masthead {
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+      padding-bottom: 12px;
+    }
+
+    .masthead-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      opacity: 0.9;
+    }
+
+    .masthead h1 {
+      font-size: 42px;
+      line-height: 0.98;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .cover-headlines {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cover-badge {
+      align-self: flex-start;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .cover-title {
+      font-size: 31px;
+      line-height: 1.15;
+    }
+
+    .cover-teasers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      padding-top: 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .open-btn {
+      margin-top: 6px;
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 99px;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .open-btn:active {
+      transform: scale(0.97);
+    }
+
+    .magazine-shell {
+      --pink-cream: #fff5f8;
+      --pink-pastel: #ffe0ea;
+      --pink-soft: #ffb3c6;
+      --pink-accent: #ff4d79;
+      --text-cute: #4a2030;
+
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      max-width: 430px;
+      max-height: 860px;
+      background-color: var(--pink-cream);
+      background-image: radial-gradient(var(--pink-soft) 1.3px, transparent 1.3px);
+      background-size: 18px 18px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+
+      /* Hiệu ứng bung mở khi nhập đúng mật khẩu */
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+    }
+
+    .magazine-shell.unlocked {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @media (min-width: 480px) {
+      .magazine-shell {
+        height: 92dvh;
+        border-radius: 32px;
+        border: 4px solid #ffffff;
+      }
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 22px 28px;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    /* Đầu trang tạp chí */
+    .masthead {
+      text-align: center;
+      border-bottom: 2px dashed var(--pink-soft);
+      padding-bottom: 10px;
+    }
+
+    .masthead-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: var(--pink-accent);
+      margin-bottom: 4px;
+    }
+
+    .masthead h1 {
+      font-size: 38px;
+      line-height: 1;
+      color: var(--text-cute);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* Sân khấu ảnh chính + Sticker tự động từ file .jpg */
+    .cover-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex: 1;
+      margin: 10px 0;
+    }
+
+    .main-portrait-card {
+      position: relative;
+      width: 230px;
+      height: 305px;
+      background: #ffffff;
+      padding: 10px 10px 26px;
+      border-radius: 22px;
+      box-shadow: 0 16px 35px rgba(255, 77, 121, 0.22);
+      transform: rotate(-1.5deg);
+    }
+
+    .main-portrait-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    /* Miếng băng dính trang trí đỉnh ảnh */
+    .tape-top {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      width: 82px;
+      height: 22px;
+      background: rgba(255, 179, 198, 0.85);
+      border-radius: 4px;
+    }
+
+    /* Class tự biến mọi ảnh .jpg thành Sticker có viền trắng + đổ bóng */
+    .sticker-jpg {
+      position: absolute;
+      width: 98px;
+      height: 98px;
+      object-fit: cover;
+      border-radius: 24px;
+      border: 5px solid #ffffff;
+      background: #ffffff;
+      box-shadow: 0 10px 20px rgba(255, 77, 121, 0.28), 0 2px 6px rgba(0, 0, 0, 0.12);
+      z-index: 10;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .sticker-jpg:hover,
+    .sticker-jpg:active {
+      transform: scale(1.12) rotate(0deg);
+    }
+
+    .st-1 {
+      top: 8px;
+      left: 4px;
+      transform: rotate(-11deg);
+    }
+
+    .st-2 {
+      bottom: 10px;
+      right: 4px;
+      transform: rotate(10deg);
+    }
+
+    /* Nhãn dán chữ cute */
+    .cute-pill-tag {
+      position: absolute;
+      background: #ffffff;
+      color: var(--pink-accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 99px;
+      border: 1.5px solid var(--pink-soft);
+      box-shadow: 0 6px 14px rgba(255, 77, 121, 0.15);
+      z-index: 12;
+    }
+
+    .tag-left {
+      bottom: 24px;
+      left: 2px;
+      transform: rotate(6deg);
+    }
+
+    .tag-right {
+      top: 18px;
+      right: 0;
+      transform: rotate(-7deg);
+    }
+
+    /* Tiêu đề & nút dưới bìa */
+    .cover-footer {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cover-title {
+      font-size: 24px;
+      line-height: 1.22;
+      color: #2b0e1d;
+      font-weight: 700;
+    }
+
+    .cover-slide .masthead h1,
+    .cover-slide .cover-title {
+      color: #ff4d79;
+    }
+
+    .cover-sub {
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: #7d4e5d;
+    }
+
+    .open-btn {
+      margin-top: 4px;
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 99px;
+      background: var(--pink-accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(255, 77, 121, 0.35);
+      transition: transform 0.18s ease;
+    }
+
+    .open-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ================= BỔ SUNG: TRANG SCRAPBOOK LỘN XỘN & LẬT TRANG ================= */
+    .progress-dots {
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      gap: 6px;
+      z-index: 30;
+    }
+
+    .progress-dot {
+      flex: 1;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 77, 121, 0.22);
+      transition: background 0.3s ease;
+    }
+
+    .progress-dot.active {
+      background: var(--pink-accent);
+    }
+
+    /* Hiệu ứng lật trang */
+    .slide.active {
+      animation: pageFlipIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes pageFlipIn {
+      from {
+        opacity: 0;
+        transform: translateX(24px) rotate(1deg);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0) rotate(0deg);
+      }
+    }
+
+    .collage-slide {
+      padding: 26px 16px 68px;
+      justify-content: flex-start;
+    }
+
+    .page-head {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .page-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--pink-accent);
+    }
+
+    .page-title {
+      font-size: 24px;
+      color: var(--text-cute);
+      margin-top: 2px;
+    }
+
+    /* Bảng dán ảnh ngẫu hứng */
+    .scatter-board {
+      position: relative;
+      flex: 1;
+      width: 100%;
+    }
+
+    .polaroid {
+      position: absolute;
+      background: #ffffff;
+      padding: 7px 7px 10px;
+      border-radius: 12px;
+      box-shadow: 0 10px 22px rgba(74, 32, 48, 0.18);
+      border: 1.5px solid #ffe0ea;
+      cursor: pointer;
+      transition: transform 0.25s ease, z-index 0s;
+    }
+
+    .polaroid:hover,
+    .polaroid:active {
+      transform: scale(1.06) rotate(0deg) !important;
+      z-index: 20 !important;
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    /* Ảnh 6 giữ tỉ lệ gốc thay vì bị cắt thành hình vuông */
+    .polaroid.f-3 img {
+      height: auto;
+      aspect-ratio: auto;
+      object-fit: contain;
+    }
+
+    .polaroid figcaption {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text-cute);
+      text-align: center;
+    }
+
+    .mini-tape {
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 46px;
+      height: 14px;
+      background: rgba(255, 179, 198, 0.85);
+      border-radius: 3px;
+    }
+
+    /* Vị trí ngẫu nhiên Trang 2 (4 ảnh) */
+    .p-1 {
+      width: 46%;
+      top: 2%;
+      left: 2%;
+      transform: rotate(-7deg);
+      z-index: 2;
+    }
+
+    .p-2 {
+      width: 45%;
+      top: 7%;
+      right: 2%;
+      transform: rotate(8deg);
+      z-index: 3;
+    }
+
+    .p-3 {
+      width: 46%;
+      bottom: 5%;
+      left: 4%;
+      transform: rotate(6deg);
+      z-index: 4;
+    }
+
+    .p-4 {
+      width: 45%;
+      bottom: 2%;
+      right: 3%;
+      transform: rotate(-8deg);
+      z-index: 5;
+    }
+
+    /* Vị trí ngẫu nhiên Trang 3 (5 ảnh) */
+    .f-1 {
+      width: 42%;
+      top: 1%;
+      left: 2%;
+      transform: rotate(-8deg);
+      z-index: 2;
+    }
+
+    .f-2 {
+      width: 42%;
+      top: 3%;
+      right: 2%;
+      transform: rotate(7deg);
+      z-index: 3;
+    }
+
+    .f-3 {
+      width: 50%;
+      top: 38%;
+      left: 25%;
+      transform: rotate(-2deg);
+      z-index: 6;
+    }
+
+    .f-4 {
+      width: 42%;
+      bottom: 2%;
+      left: 3%;
+      transform: rotate(9deg);
+      z-index: 4;
+    }
+
+    .f-5 {
+      width: 42%;
+      bottom: 1%;
+      right: 3%;
+      transform: rotate(-7deg);
+      z-index: 5;
+    }
+
+    /* Thanh điều hướng lật trang */
+    .nav-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      display: none;
+      /* Ẩn ở Trang 1 vì Trang 1 đã có nút lớn */
+      justify-content: space-between;
+      align-items: center;
+      z-index: 30;
+    }
+
+    .nav-bar.visible {
+      display: flex;
+    }
+
+    .nav-btn {
+      background: #ffffff;
+      color: var(--pink-accent);
+      border: 1.5px solid var(--pink-soft);
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(255, 77, 121, 0.15);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .page-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-cute);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+
+    /* Modal phóng to ảnh khi chạm */
+    .photo-modal {
+      position: absolute;
+      inset: 0;
+      background: rgba(42, 16, 26, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .photo-modal.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      padding: 12px 12px 18px;
+      border-radius: 20px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-card img {
+      width: 100%;
+      max-height: 55vh;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .modal-card p {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-cute);
+    }
+
+    .modal-close-hint {
+      display: block;
+      margin-top: 6px;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    /* ================= BỔ SUNG: TRANG 3 XẾP CHỒNG & VÒNG XOAY 3D ================= */
+    .cute-moments-slide {
+      padding: 26px 16px 72px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .carousel-stage {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1000px;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    /* Nhãn nhắc bấm khi ảnh còn đang xếp chồng */
+    .stack-hint {
+      position: absolute;
+      bottom: 14px;
+      background: #ffffff;
+      color: var(--pink-accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 99px;
+      border: 1.5px solid var(--pink-soft);
+      box-shadow: 0 8px 20px rgba(255, 77, 121, 0.22);
+      z-index: 30;
+      pointer-events: none;
+      animation: pulseHint 1.6s infinite ease-in-out;
+      transition: opacity 0.3s ease;
+    }
+
+    .carousel-stage.expanded .stack-hint {
+      opacity: 0;
+    }
+
+    @keyframes pulseHint {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(-4px) scale(1.04);
+      }
+    }
+
+    .carousel-track {
+      position: relative;
+      width: 215px;
+      height: 285px;
+      transform-style: preserve-3d;
+    }
+
+    /* Từng khung ảnh trong xấp / vòng tròn */
+    .carousel-item {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 20px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 14px 32px rgba(74, 32, 48, 0.22);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.5s ease,
+        filter 0.5s ease;
+      cursor: pointer;
+      will-change: transform, opacity, filter;
+    }
+
+    .carousel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* 2 nút mũi tên hai bên */
+    .car-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--pink-soft);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--pink-accent);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 35;
+      box-shadow: 0 6px 16px rgba(74, 32, 48, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.15s ease;
+    }
+
+    .carousel-stage.expanded .car-arrow {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .car-arrow:active {
+      transform: translateY(-50%) scale(0.9);
+    }
+
+    .car-arrow.prev {
+      left: 2px;
+    }
+
+    .car-arrow.next {
+      right: 2px;
+    }
+
+    /* Khung ghi chú bên dưới */
+    .carousel-caption-box {
+      width: 100%;
+      min-height: 54px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--pink-soft);
+      border-radius: 16px;
+      padding: 10px 14px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(255, 77, 121, 0.1);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .carousel-caption-box.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #cuteCaptionText {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-cute);
+      line-height: 1.35;
+    }
+
+    .car-counter {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--pink-accent);
+    }
+
+    /* ================= BỔ SUNG: LÀM MỜ XUNG QUANH KHI BUNG ẢNH ================= */
+    .carousel-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(42, 16, 26, 0.42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 32;
+      transition: opacity 0.4s ease;
+    }
+
+    .carousel-backdrop.visible {
+      opacity: 1;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    /* Đưa cụm ảnh và khung ghi chú nổi lên trên lớp nền mờ */
+    .carousel-stage.expanded {
+      z-index: 35;
+    }
+
+    .carousel-caption-box.visible {
+      position: relative;
+      z-index: 35;
+    }
+
+    /* ================= BỔ SUNG: TRANG 4 VIDEO HÀNG NGANG & FULLSCREEN ================= */
+    .dad-video-slide {
+      padding: 26px 16px 68px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .video-strips {
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      width: 100%;
+      flex: 1;
+      margin: 10px 0;
+    }
+
+    /* Từng thanh video dọc thu hẹp */
+    .video-strip {
+      position: relative;
+      flex: 1;
+      height: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #2a101a;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 10px 24px rgba(74, 32, 48, 0.2);
+      cursor: pointer;
+      transition: flex 0.35s ease, transform 0.25s ease;
+    }
+
+    /* Tạo nhịp cao thấp nhẹ cho 3 thanh trông sinh động hơn */
+    .video-strip:nth-child(2) {
+      transform: translateY(8px);
+    }
+
+    .video-strip:hover,
+    .video-strip:active {
+      flex: 1.25;
+    }
+
+    .video-strip video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      filter: brightness(0.85);
+    }
+
+    .strip-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(42, 16, 26, 0.78) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 16px;
+      gap: 8px;
+    }
+
+    .strip-play-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--pink-accent);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 2px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .strip-label {
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .video-tap-hint {
+      font-size: 12px;
+      font-weight: 600;
+      color: #7d4e5d;
+      text-align: center;
+    }
+
+    /* Khung phát video Full màn hình */
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 12, 0.96);
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .video-modal.open {
+      display: flex;
+      animation: fadeVideoIn 0.3s ease;
+    }
+
+    @keyframes fadeVideoIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .video-modal video {
+      width: 100%;
+      max-width: 480px;
+      max-height: 78dvh;
+      border-radius: 16px;
+      background: #000000;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      outline: none;
+    }
+
+    .video-modal-title {
+      margin-top: 14px;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .close-video-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 210;
+    }
+
+    /* ================= TRANG 5: NHỮNG LỜI NHẮN GỬI LINH CHI ================= */
+    .gratitude-slide {
+      padding: 26px 16px 72px;
+      justify-content: flex-start;
+      gap: 12px;
+    }
+
+    .gratitude-intro {
+      color: #7d4e5d;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .message-board {
+      width: 100%;
+      max-width: 430px;
+      flex: 1;
+      max-height: 470px;
+      margin: auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(112px, 1fr));
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .message-card {
+      min-width: 0;
+      padding: 10px 7px;
+      border: 1.5px dashed #ff9db5;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text-cute);
+      font-family: inherit;
+      text-align: center;
+      box-shadow: 0 8px 18px rgba(255, 77, 121, 0.15);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .message-card:active {
+      transform: scale(0.97);
+    }
+
+    .message-card:nth-child(1) {
+      grid-area: 1 / 1;
+      transform: rotate(-3deg);
+    }
+
+    .message-card:nth-child(2) {
+      grid-area: 1 / 3;
+      transform: rotate(3deg);
+    }
+
+    .message-card:nth-child(3) {
+      grid-area: 2 / 2;
+    }
+
+    .message-card:nth-child(4) {
+      grid-area: 3 / 1;
+      transform: rotate(2deg);
+    }
+
+    .message-card:nth-child(5) {
+      grid-area: 3 / 3;
+      transform: rotate(-2deg);
+    }
+
+    .message-title {
+      display: block;
+      margin: 4px 0 7px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .message-cue {
+      color: var(--pink-accent);
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .message-copy {
+      display: none;
+      margin-top: 6px;
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    @media (max-height: 700px) {
+      .gratitude-slide {
+        gap: 8px;
+      }
+
+      .message-board {
+        max-height: 390px;
+        grid-template-rows: repeat(3, minmax(100px, 1fr));
+        gap: 6px;
+      }
+
+      .message-card {
+        padding: 7px 5px;
+      }
+
+      .message-copy {
+        font-size: 9.5px;
+      }
+    }
+
+    /* Bảng lớn mở ra khi chạm vào từng lời chúc */
+    .wish-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 230;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(42, 16, 26, 0.72);
+      backdrop-filter: blur(7px);
+    }
+
+    .wish-modal.open {
+      display: flex;
+    }
+
+    .wish-modal-panel {
+      width: min(100%, 680px);
+      max-height: 90dvh;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: clamp(16px, 4vw, 24px);
+      overflow: hidden;
+      background: #fffafc;
+      border: 2px solid #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 24px 70px rgba(20, 5, 12, 0.4);
+    }
+
+    .wish-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .wish-modal-title {
+      margin-top: 4px;
+      color: var(--text-cute);
+      font-size: clamp(22px, 5vw, 30px);
+      line-height: 1.15;
+    }
+
+    .wish-modal-close {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      border: 1px solid #ffd0dc;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--pink-accent);
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .wish-gallery {
+      flex: 1;
+      min-height: 230px;
+      max-height: 52dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      padding: 10px;
+      overflow-y: auto;
+      border-radius: 18px;
+      background: #fff0f5;
+    }
+
+    .wish-gallery-empty {
+      width: 100%;
+      min-height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      border: 1.5px dashed #ffadc1;
+      border-radius: 14px;
+      color: #9a6474;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .wish-photo {
+      position: relative;
+      flex: 0 0 auto;
+      min-width: 0;
+      width: 100%;
+      overflow: hidden;
+      border: 3px solid #ffffff;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 5px 14px rgba(74, 32, 48, 0.12);
+    }
+
+    .wish-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .wish-photo.is-missing {
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border: 1.5px dashed #ffadc1;
+      background: #fffafc;
+      box-shadow: none;
+    }
+
+    .wish-photo-placeholder {
+      color: #9a6474;
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .wish-modal-message {
+      padding: 14px 16px;
+      border: 1.5px solid #ffd0dc;
+      border-radius: 16px;
+      background: #ffffff;
+      color: var(--text-cute);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 360px) {
+      .wish-modal {
+        padding: 10px;
+      }
+
+      .wish-modal-panel {
+        gap: 10px;
+        padding: 14px;
+      }
+
+      .wish-gallery {
+        min-height: 190px;
+      }
+
+      .wish-gallery-empty {
+        min-height: 170px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= MÀN HÌNH ĐĂNG NHẬP MỞ ĐẦU ================= -->
+  <div class="login-screen" id="loginScreen">
+    <!-- Ảnh nền mờ phía sau (đổi src thành "images/ten-anh.jpg" khi dùng ảnh của bạn) -->
+    <img class="login-bg" src="anh1.jpg" alt="Ảnh nền" />
+    <div class="login-overlay"></div>
+
+    <!-- Khung nhập mật khẩu nằm chính giữa -->
+    <div class="login-box" id="loginBox">
+      <span class="login-badge">🔒 KHU VỰC ĐỘC QUYỀN</span>
+      <h2 class="serif login-title">Mở khóa quà sinh nhật</h2>
+      <p class="login-hint">
+        MK là ngày sinh của minhngankienhuyquy( VD: 010230081412...)
+      </p>
+
+      <form class="login-form" id="loginForm">
+        <input type="text" inputmode="numeric" id="passwordInput" class="login-input" placeholder="Nhập mật khẩu..."
+          autocomplete="off" required />
+        <p class="error-msg" id="errorMsg"></p>
+        <button type="submit" class="login-submit-btn">Submit</button>
+      </form>
+    </div>
+  </div>
+  <!-- ================= TRANG 1: BÌA TẠP CHÍ ================= -->
+  <main class="magazine-shell" id="magazine">
+    <!-- Thanh chấm hiển thị số trang ở trên cùng -->
+    <div class="progress-dots" id="progressDots"></div>
+    <section class="slide cover-slide active" data-slide="0">
+
+      <header class="masthead">
+        <h1 class="serif">LINH CHI</h1>
+      </header>
+
+      <div class="cover-stage">
+        <!-- Ảnh bìa chính ở giữa -->
+        <div class="main-portrait-card">
+          <img src="anh1.jpg" alt="Ảnh bìa chính" />
+          <span class="tape-top"></span>
+        </div>
+
+        <!-- Thay src="anh2.jpg" và src="anh3.jpg" bằng tên file .jpg của bạn -> Tự động thành sticker -->
+        <img src="anh2.jpg" class="sticker-jpg st-1" alt="Sticker 1" />
+        <img src="anh3.jpg" class="sticker-jpg st-2" alt="Sticker 2" />
+
+        <div class="cute-pill-tag tag-left">Người bạn yêu dấu</div>
+        <div class="cute-pill-tag tag-right">Birthday Girl 🎂</div>
+      </div>
+
+      <div class="cover-footer">
+        <h2 class="serif cover-title">
+          16/12 chào mừng ngày cậu ấy ra đời
+        </h2>
+        <button class="open-btn" id="startBtn" type="button">
+          Chạm để lật trang tiếp theo 🎀
+        </button>
+      </div>
+
+    </section>
+    <!-- ================= TRANG 2: LINH CHI & NHỮNG NGƯỜI BẠN ================= -->
+    <section class="slide collage-slide" data-slide="1">
+      <header class="page-head">
+        <span class="page-tag">CHAPTER 01</span>
+        <h2 class="serif page-title">Linh Chi & Những người bạn 🫶</h2>
+      </header>
+
+      <div class="scatter-board">
+        <figure class="polaroid f-1">
+          <span class="mini-tape"></span>
+          <img src="anh4.jpg" alt="Nhóm bạn 1" />
+          <figcaption>Linh Chi và Kiên</figcaption>
+        </figure>
+
+        <figure class="polaroid f-2">
+          <img src="anh5.jpg" alt="Nhóm bạn 2" />
+          <figcaption>Linh Chi và những người bạn</figcaption>
+        </figure>
+
+        <figure class="polaroid f-3">
+          <span class="mini-tape"></span>
+          <img src="anh6.jpg" alt="Nhóm bạn 3" />
+          <figcaption>Tam Đảo lét goooo</figcaption>
+        </figure>
+
+        <figure class="polaroid f-4">
+          <img src="anh7.jpg" alt="Nhóm bạn 4" />
+          <figcaption>Xử bắn linh chi</figcaption>
+
+          </figcaption>
+        </figure>
+
+        <figure class="polaroid f-5">
+          <img src="anh8.jpg" alt="Nhóm bạn 5" />
+          <figcaption>2 mẹ con!</figcaption>
+        </figure>
+      </div>
+    </section>
+    <!-- ================= TRANG 3: KHOẢNH KHẮC ĐÁNG YÊU (XẾP CHỒNG -> XOAY TRÒN 3D) ================= -->
+    <section class="slide cute-moments-slide" data-slide="2">
+      <header class="page-head">
+        <span class="page-tag">CHAPTER 02 </span>
+        <h2 class="serif page-title">Những khoảnh khắc đáng yêu của Linh Chi🌸</h2>
+      </header>
+
+      <div class="carousel-backdrop" id="cuteBackdrop"></div>
+      <!-- Sân khấu chứa xấp ảnh & vòng xoay 3D -->
+      <div class="carousel-stage" id="cuteStage">
+
+
+        <div class="carousel-track" id="cuteTrack">
+          <!-- MUỐN THÊM/BỚT ẢNH CHỈ CẦN COPY HOẶC XÓA TỪNG THẺ DIV DƯỚI ĐÂY -->
+          <div class="carousel-item" data-caption="1234">
+            <img src="anh9.jpg" alt="Khoảnh khắc 1" />
+          </div>
+          <div class="carousel-item" data-caption="N424">
+            <img src="anh10.jpg" alt="Khoảnh khắc 2" />
+          </div>
+          <div class="carousel-item" data-caption="G12424">
+            <img src="anh11.jpg" alt="Khoảnh khắc 3" />
+          </div>
+          <div class="carousel-item" data-caption="241">
+            <img src="anh12.jpg" alt="Khoảnh khắc 4" />
+          </div>
+          <div class="carousel-item" data-caption="fe">
+            <img src="anh13.jpg" alt="Khoảnh khắc 5" />
+          </div>
+          <div class="carousel-item" data-caption="ef">
+            <img src="anh14.jpg" alt="Khoảnh khắc 6" />
+          </div>
+          <div class="carousel-item" data-caption="Đưqf">
+            <img src="anh15.jpg" alt="Khoảnh khắc 7" />
+          </div>
+        </div>
+
+        <!-- 2 nút mũi tên xoay trái / phải (hiện ra sau khi bung ảnh) -->
+        <button type="button" class="car-arrow prev" id="carPrev" aria-label="Ảnh trước">‹</button>
+        <button type="button" class="car-arrow next" id="carNext" aria-label="Ảnh sau">›</button>
+      </div>
+
+      <!-- Dòng ghi chú tự động đổi theo ảnh ở giữa -->
+      <div class="carousel-caption-box" id="cuteCaptionBox">
+        <p id="cuteCaptionText"></p>
+        <span class="car-counter" id="carCounter"></span>
+      </div>
+    </section>
+
+
+    <!-- Thanh nút lật trang trước / sau ở dưới đáy -->
+    <div class="nav-bar" id="navBar">
+      <button type="button" class="nav-btn" id="prevBtn">← Trang trước</button>
+      <span class="page-num" id="pageNum">01 / 05</span>
+      <button type="button" class="nav-btn" id="nextBtn">Trang sau →</button>
+    </div>
+
+    <!-- Khung phóng to khi bấm vào từng ảnh -->
+    <div class="photo-modal" id="photoModal">
+      <div class="modal-card">
+        <img id="modalImg" src="" alt="Phóng to" />
+        <p id="modalCaption"></p>
+        <span class="modal-close-hint">Chạm ra ngoài để đóng</span>
+      </div>
+    </div>
+    <!-- ================= TRANG 4: LINH CHI VÀ NGƯỜI BỐ CỦA CÔ ẤY ================= -->
+    <section class="slide dad-video-slide" data-slide="3">
+      <header class="page-head">
+        <span class="page-tag">CHAPTER 03 </span>
+        <h2 class="serif page-title">Linh Chi và người bố của cô ấy 🤍</h2>
+      </header>
+
+      <!-- 3 khung video xếp hàng ngang dạng thanh dọc thu hẹp -->
+      <div class="video-strips">
+        <div class="video-strip" data-video="vid1.mp4">
+          <!-- Thêm #t=0.1 để điện thoại tự hiển thị khung hình đầu tiên làm ảnh bìa video -->
+          <video src="vid1.mp4#t=0.1" muted playsinline preload="metadata"></video>
+          <div class="strip-overlay">
+            <span class="strip-play-icon">▶</span>
+            <span class="strip-label">Video 01</span>
+          </div>
+        </div>
+
+        <div class="video-strip" data-video="vid2.mp4">
+          <video src="vid2.mp4#t=0.1" muted playsinline preload="metadata"></video>
+          <div class="strip-overlay">
+            <span class="strip-play-icon">▶</span>
+            <span class="strip-label">Video 02</span>
+          </div>
+        </div>
+
+        <div class="video-strip" data-video="vid3.mp4">
+          <video src="vid3.mp4#t=0.1" muted playsinline preload="metadata"></video>
+          <div class="strip-overlay">
+            <span class="strip-play-icon">▶</span>
+            <span class="strip-label">Video 03</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+    <!-- ================= TRANG 5: CẢM ƠN CHIHUAHUA VÌ TẤT CẢ ================= -->
+    <section class="slide gratitude-slide" data-slide="4">
+      <header class="page-head">
+        <span class="page-tag">CHAPTER 04</span>
+        <h2 class="serif page-title">Cảm ơn Chihuahua vì tất cả 💌</h2>
+      </header>
+
+      <p class="gratitude-intro">Chạm vào từng tấm thiệp để mở lời nhắn nhé!</p>
+
+      <div class="message-board" aria-label="Năm lời nhắn dành cho Linh Chi">
+        <button class="message-card" type="button" aria-expanded="false" data-images="anh16.jpg">
+          <span aria-hidden="true">🌷</span>
+          <span class="message-title">YoungQ on the mic</span>
+          <span class="message-cue">Chạm để mở</span>
+          <span class="message-copy">Chúc cậu tuổi mới luôn vui vẻ, bình an và gặp thật nhiều điều dễ thương nha!</span>
+        </button>
+
+        <button class="message-card" type="button" aria-expanded="false" data-images="anh17.jpg">
+          <span aria-hidden="true">✨</span>
+          <span class="message-title">Điều quý nhất</span>
+          <span class="message-cue">Chạm để mở</span>
+          <span class="message-copy">Cảm ơn cậu vì luôn đem tiếng cười và năng lượng ấm áp đến cho mọi người.</span>
+        </button>
+
+        <button class="message-card" type="button" aria-expanded="false" data-images="anh18.jpg">
+          <span aria-hidden="true">💖</span>
+          <span class="message-title">Gửi Linh Chi</span>
+          <span class="message-cue">Chạm để mở</span>
+          <span class="message-copy">Mong mọi ước mơ của cậu đều dần thành hiện thực. Tụi mình luôn cổ vũ cậu!</span>
+        </button>
+
+        <button class="message-card" type="button" aria-expanded="false" data-images="anh19.jpg">
+          <span aria-hidden="true">🫶</span>
+          <span class="message-title">Cảm ơn vì...</span>
+          <span class="message-cue">Chạm để mở</span>
+          <span class="message-copy">Cảm ơn vì đã là chính cậu, thật chân thành, đáng mến và luôn biết quan tâm.</span>
+        </button>
+
+        <button class="message-card" type="button" aria-expanded="false" data-images="anh20.jpg">
+          <span aria-hidden="true">🎂</span>
+          <span class="message-title">Tuổi mới rực rỡ</span>
+          <span class="message-cue">Chạm để mở</span>
+          <span class="message-copy">Chúc cậu có một ngày sinh nhật ngập tràn yêu thương và thật nhiều kỷ niệm
+            đẹp!</span>
+        </button>
+      </div>
+    </section>
+  </main>
+  <!-- Bảng lời chúc và ảnh mở ra khi chạm vào từng tấm thiệp -->
+  <div class="wish-modal" id="wishModal" aria-hidden="true">
+    <section class="wish-modal-panel" role="dialog" aria-modal="true" aria-labelledby="wishModalTitle">
+      <header class="wish-modal-header">
+        <div>
+          <span class="page-tag">ĐÔI LỜI GỬI ĐẾN CHICHO</span>
+          <h2 class="serif wish-modal-title" id="wishModalTitle"></h2>
+        </div>
+        <button class="wish-modal-close" id="closeWishModal" type="button" aria-label="Đóng lời chúc">×</button>
+      </header>
+
+      <p class="wish-modal-message" id="wishModalMessage"></p>
+      <div class="wish-gallery" id="wishGallery" aria-label="Ảnh trong lời chúc"></div>
+    </section>
+  </div>
+  <!-- Khung xem video toàn màn hình -->
+  <div class="video-modal" id="videoModal">
+    <button type="button" class="close-video-btn" id="closeVideoBtn">✕ Đóng</button>
+    <video id="fullVideo" controls playsinline></video>
+  </div>
+  <script src="script.js"></script>
+
+</body>
+
+</html>
