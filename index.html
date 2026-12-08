@@ -1455,37 +1455,39 @@
 
     @media (max-width: 480px) {
       .wish-modal {
-        padding: 0;
+        padding: 12px;
       }
 
       .wish-modal-panel {
-        width: 100vw;
-        height: 100dvh;
-        max-height: 100dvh;
-        gap: 12px;
-        padding: max(14px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
-        border: 0;
-        border-radius: 0;
-        box-shadow: none;
+        width: 100%;
+        height: auto;
+        max-height: 90dvh;
+        gap: 10px;
+        padding: 14px;
+        border: 2px solid #ffffff;
+        border-radius: 22px;
+        box-shadow: 0 18px 44px rgba(20, 5, 12, 0.3);
       }
 
       .wish-gallery {
-        min-height: 0;
-        max-height: none;
-        padding: 0;
-        border-radius: 0;
-        background: transparent;
+        min-height: 200px;
+        max-height: 52dvh;
+        padding: 8px;
+        border-radius: 14px;
+        background: #fff5f8;
       }
 
       .wish-photo {
-        border: 0;
+        border: 3px solid #ffffff;
         border-radius: 12px;
-        background: transparent;
-        box-shadow: none;
+        background: #ffffff;
+        box-shadow: 0 4px 12px rgba(74, 32, 48, 0.1);
       }
 
       .wish-photo img {
-        border-radius: 12px;
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
       }
 
       .wish-gallery-empty {
