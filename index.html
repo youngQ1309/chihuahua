@@ -7,8 +7,7 @@
   <title>Phạm Thị Linh Chi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <style>
@@ -29,7 +28,7 @@
 
     body {
       background: var(--bg-outer);
-      font-family: 'Be Vietnam Pro', sans-serif;
+      font-family: 'Montserrat', sans-serif;
       color: var(--ink);
       display: flex;
       justify-content: center;
@@ -39,7 +38,7 @@
     }
 
     .serif {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Montserrat', sans-serif;
     }
 
     /* ================= CSS MÀN HÌNH ĐĂNG NHẬP ================= */
@@ -180,6 +179,374 @@
     /* Hiệu ứng rung ngang khi nhập sai MK */
     .shake {
       animation: shakeBox 0.35s ease;
+    }
+
+    /* Chào vịt xuất hiện ngay sau khi mở khóa */
+    .duck-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: rgba(28, 13, 22, 0.36);
+      -webkit-backdrop-filter: blur(9px) saturate(0.82);
+      backdrop-filter: blur(9px) saturate(0.82);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.34s ease, visibility 0.34s ease;
+    }
+
+    .duck-intro.is-visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .duck-intro.is-leaving {
+      opacity: 0;
+    }
+
+    .duck-intro::before {
+      position: absolute;
+      z-index: 0;
+      width: clamp(280px, 82vw, 380px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(255, 215, 230, 0.58);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 232, 241, 0.28), rgba(255, 190, 214, 0.12) 42%, transparent 70%);
+      box-shadow: 0 0 70px rgba(255, 156, 196, 0.34), inset 0 0 48px rgba(255, 255, 255, 0.25);
+      content: '';
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .duck-intro.is-visible::before {
+      animation: duck-aura 2.2s ease-in-out infinite;
+    }
+
+    .duck-intro-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transform: translateY(4px);
+    }
+
+    .duck-intro.is-visible .duck-intro-content {
+      animation: duck-stage-in 0.62s cubic-bezier(0.18, 0.9, 0.24, 1.12) both;
+    }
+
+    .duck-intro-firework {
+      position: absolute;
+      z-index: 1;
+      width: 8px;
+      height: 8px;
+      pointer-events: none;
+      opacity: 0;
+      filter: drop-shadow(0 0 8px rgba(255, 224, 143, 0.88));
+      will-change: transform, opacity;
+    }
+
+    .duck-intro-firework::before {
+      position: absolute;
+      inset: 1px;
+      border-radius: 50%;
+      background: #fff8d7;
+      box-shadow:
+        0 -25px 0 1px #ffe27a,
+        18px -18px 0 0 #ff83ad,
+        25px 0 0 1px #9df1ff,
+        18px 18px 0 0 #c5a1ff,
+        0 25px 0 1px #fff2a8,
+        -18px 18px 0 0 #ff83ad,
+        -25px 0 0 1px #9df1ff,
+        -18px -18px 0 0 #c5a1ff;
+      content: '';
+    }
+
+    .duck-intro-firework::after {
+      position: absolute;
+      top: -9px;
+      left: -9px;
+      width: 26px;
+      height: 26px;
+      border: 2px solid rgba(255, 237, 178, 0.85);
+      border-radius: 50%;
+      content: '';
+    }
+
+    .duck-intro.is-visible .duck-intro-firework {
+      animation: duck-firework-burst 1.35s ease-out infinite;
+    }
+
+    .duck-firework-one {
+      left: calc(50% - 132px);
+      top: calc(50% - 93px);
+      animation-delay: -0.68s !important;
+    }
+
+    .duck-firework-two {
+      left: calc(50% + 124px);
+      top: calc(50% - 81px);
+      animation-delay: -0.22s !important;
+    }
+
+    .duck-firework-three {
+      left: calc(50% - 138px);
+      top: calc(50% + 82px);
+      animation-delay: -1.04s !important;
+    }
+
+    .duck-firework-four {
+      left: calc(50% + 128px);
+      top: calc(50% + 90px);
+      animation-delay: -0.46s !important;
+    }
+
+    .duck-firework-five {
+      left: calc(50% - 4px);
+      top: calc(50% - 159px);
+      animation-delay: -0.88s !important;
+    }
+
+    .duck-intro-star {
+      position: absolute;
+      z-index: 2;
+      color: #fff1a8;
+      font-size: 23px;
+      line-height: 1;
+      text-shadow: 0 0 12px rgba(255, 232, 141, 0.92);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .duck-star-one {
+      left: calc(50% - 94px);
+      top: calc(50% - 145px);
+    }
+
+    .duck-star-two {
+      left: calc(50% + 76px);
+      top: calc(50% + 124px);
+      color: #ffb4d0;
+    }
+
+    .duck-intro.is-visible .duck-intro-star {
+      animation: duck-star-twinkle 1.1s ease-in-out infinite alternate;
+    }
+
+    .duck-star-two {
+      animation-delay: -0.55s !important;
+    }
+
+    .duck-intro-caption {
+      position: relative;
+      margin-bottom: 5px;
+      padding: 9px 19px 10px;
+      border: 2px solid rgba(255, 255, 255, 0.94);
+      border-radius: 999px;
+      background: #fff6fa;
+      color: #bd315f;
+      box-shadow: 0 8px 28px rgba(44, 10, 25, 0.22), 0 0 0 5px rgba(255, 190, 211, 0.2);
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(23px, 6vw, 31px);
+      font-style: italic;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .duck-intro.is-visible .duck-intro-caption {
+      animation: duck-caption-in 0.44s cubic-bezier(0.2, 0.9, 0.25, 1.18) both;
+    }
+
+    .duck-intro-birthday {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin: 2px 0 8px;
+      padding: 7px 15px 8px;
+      border: 1px solid rgba(255, 220, 159, 0.95);
+      border-radius: 18px;
+      background: linear-gradient(115deg, #fff9ec 0%, #fff5fa 48%, #fff9ec 100%);
+      box-shadow: 0 7px 22px rgba(93, 34, 55, 0.22), 0 0 0 4px rgba(255, 225, 173, 0.18), inset 0 1px 0 #fff;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(8px) scale(0.92);
+    }
+
+    .duck-intro.is-visible .duck-intro-birthday {
+      animation: duck-birthday-in 0.56s 0.08s cubic-bezier(0.2, 0.9, 0.25, 1.12) both;
+    }
+
+    .duck-intro-birthday-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .duck-intro-birthday-copy span {
+      color: #a96378;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .duck-intro-birthday-copy strong {
+      color: #c33e6b;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(19px, 5.2vw, 23px);
+      font-weight: 900;
+      line-height: 1.05;
+      text-shadow: 0 2px 0 #fff, 0 4px 12px rgba(195, 62, 107, 0.2);
+    }
+
+    .duck-birthday-sparkle {
+      color: #dcae4d;
+      font-size: 17px;
+      line-height: 1;
+      text-shadow: 0 0 8px rgba(255, 216, 116, 0.9);
+    }
+
+    .duck-intro-caption::after {
+      position: absolute;
+      bottom: -8px;
+      left: calc(50% - 8px);
+      width: 13px;
+      height: 13px;
+      border-right: 2px solid rgba(255, 255, 255, 0.94);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.94);
+      background: #fff6fa;
+      content: '';
+      transform: rotate(45deg);
+    }
+
+    .duck-intro-duck {
+      width: clamp(170px, 48vw, 220px);
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 13px 11px rgba(25, 11, 15, 0.22));
+      transform-origin: 50% 85%;
+      will-change: transform;
+    }
+
+    .duck-intro.is-visible .duck-intro-duck {
+      animation: duck-arrive 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.14) both,
+        duck-float 0.9s 0.5s ease-in-out infinite;
+    }
+
+    @keyframes duck-arrive {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.72) rotate(-7deg);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0);
+      }
+    }
+
+    @keyframes duck-stage-in {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.72);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes duck-birthday-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.92);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes duck-aura {
+
+      0%,
+      100% {
+        opacity: 0.5;
+        transform: scale(0.92);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.06);
+      }
+    }
+
+    @keyframes duck-firework-burst {
+      0% {
+        opacity: 0;
+        transform: scale(0.16) rotate(-12deg);
+      }
+
+      18% {
+        opacity: 1;
+      }
+
+      68% {
+        opacity: 0.96;
+        transform: scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(1.14) rotate(22deg);
+      }
+    }
+
+    @keyframes duck-star-twinkle {
+      from {
+        opacity: 0.32;
+        transform: scale(0.68) rotate(-20deg);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1.24) rotate(24deg);
+      }
+    }
+
+    @keyframes duck-float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0);
+      }
+
+      50% {
+        transform: translateY(-5px) rotate(1deg);
+      }
+    }
+
+    @keyframes duck-caption-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.88);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     @keyframes shakeBox {
@@ -360,6 +727,10 @@
       --pink-soft: #ffb3c6;
       --pink-accent: #ff4d79;
       --text-cute: #4a2030;
+      --birthday-page-background:
+        radial-gradient(circle at 15% 24%, rgba(255, 255, 255, 0.96), transparent 30%),
+        radial-gradient(circle at 82% 75%, rgba(255, 210, 228, 0.56), transparent 38%),
+        linear-gradient(180deg, #fffafd 0%, #fff5fa 48%, #ffe8f1 100%);
 
       position: relative;
       width: 100vw;
@@ -598,6 +969,11 @@
       background: var(--pink-accent);
     }
 
+    .progress-dot.current {
+      height: 6px;
+      box-shadow: 0 0 8px rgba(255, 77, 121, 0.5);
+    }
+
     /* Hiệu ứng lật trang */
     .slide.active {
       animation: pageFlipIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -612,6 +988,35 @@
       to {
         opacity: 1;
         transform: translateX(0) rotate(0deg);
+      }
+    }
+
+    .slide.active.is-fading-out {
+      animation: pageFadeOut 0.42s ease-in both;
+      pointer-events: none;
+    }
+
+    .slide.active.is-fading-in {
+      animation: pageFadeIn 0.58s ease-out both;
+    }
+
+    @keyframes pageFadeOut {
+      from {
+        opacity: 1;
+      }
+
+      to {
+        opacity: 0;
+      }
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
       }
     }
 
@@ -1061,6 +1466,92 @@
       align-items: center;
     }
 
+    .dad-video-slide.active {
+      animation: pageFadeIn 0.58s ease-out both;
+    }
+
+    .dad-video-slide.active.is-fading-out {
+      animation: pageFadeOut 0.42s ease-in both;
+    }
+
+    .dad-video-slide.active.is-fading-in {
+      animation: pageFadeIn 0.58s ease-out both;
+    }
+
+    /* Chapter 04 recap: một khung video lớn, co giãn theo màn hình */
+    .recap-video-slide {
+      padding: 34px 20px 72px;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .recap-video-slide .page-head {
+      width: 100%;
+      flex: 0 0 auto;
+    }
+
+    .recap-video-slide .page-title {
+      font-size: clamp(20px, 5.8vw, 25px);
+      line-height: 1.2;
+    }
+
+    .recap-video-intro {
+      max-width: 330px;
+      color: #7d4e5d;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.5;
+      text-align: center;
+      flex: 0 0 auto;
+    }
+
+    .recap-video-card {
+      width: 100%;
+      max-width: 350px;
+      height: auto;
+      min-height: 0;
+      flex: 1 1 0;
+      align-self: center;
+      margin: 2px 0 0;
+      border-radius: 25px;
+      border-width: 3px;
+      box-shadow: 0 16px 34px rgba(74, 32, 48, 0.26);
+    }
+
+    .recap-video-card video {
+      object-fit: contain;
+      background: #21141a;
+      filter: none;
+    }
+
+    .recap-video-card .strip-overlay {
+      background: linear-gradient(180deg, transparent 48%, rgba(42, 16, 26, 0.82) 100%);
+      padding-bottom: 22px;
+    }
+
+    .recap-video-card .strip-label {
+      font-size: 13px;
+      letter-spacing: 0.8px;
+    }
+
+    .recap-video-card:hover,
+    .recap-video-card:active {
+      flex: 1 1 0;
+      transform: none;
+    }
+
+    @media (max-height: 700px) {
+      .recap-video-slide {
+        padding-top: 26px;
+        gap: 8px;
+      }
+
+      .recap-video-slide .page-title {
+        font-size: clamp(19px, 5vw, 23px);
+      }
+    }
+
     .video-strips {
       display: flex;
       flex-direction: row;
@@ -1207,7 +1698,7 @@
       z-index: 210;
     }
 
-    /* ================= TRANG 5: NHỮNG LỜI NHẮN GỬI LINH CHI ================= */
+    /* ================= TRANG 6: NHỮNG LỜI NHẮN GỬI LINH CHI ================= */
     .gratitude-slide {
       padding: 26px 16px 72px;
       justify-content: flex-start;
@@ -1329,7 +1820,6 @@
       justify-content: center;
       padding: 16px;
       background: rgba(25, 17, 21, 0.82);
-      backdrop-filter: blur(4px);
     }
 
     .wish-modal.open {
@@ -1494,6 +1984,1895 @@
         min-height: 170px;
       }
     }
+
+    /* Trang 5 lấy bố cục bong bóng lời chúc làm điểm nhấn */
+    .gratitude-slide {
+      isolation: isolate;
+      overflow: hidden;
+      align-items: center;
+      gap: 6px;
+      padding: 24px 16px 22px;
+      background: var(--birthday-page-background);
+    }
+
+    .gratitude-slide.active {
+      animation: gratitudeFadeIn 0.58s ease-out both;
+    }
+
+    @keyframes gratitudeFadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .finale-back-btn {
+      position: absolute;
+      top: 18px;
+      left: 16px;
+      z-index: 5;
+      padding: 8px 14px;
+      border: 1px solid #ffd0df;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--pink-accent);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(255, 77, 121, 0.12);
+      cursor: pointer;
+    }
+
+    .finale-top-header {
+      z-index: 1;
+      width: 100%;
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    .finale-kicker {
+      display: inline-block;
+      padding: 5px 12px;
+      border: 1px solid #ffd7e3;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--pink-accent);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+    }
+
+    .finale-title {
+      margin-top: 5px;
+      color: #4a2030;
+      font-size: clamp(25px, 7vw, 32px);
+      line-height: 1.08;
+    }
+
+    .finale-subtitle {
+      max-width: 330px;
+      margin: 6px auto 0;
+      color: #8c596a;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .named-bubbles-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      max-width: 430px;
+      min-height: 340px;
+      max-height: 620px;
+      margin: 2px 0 0;
+      isolation: isolate;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      aspect-ratio: 1;
+      border: 1px dotted rgba(255, 112, 158, 0.3);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+
+    .orbit-ring-outer {
+      width: min(78vw, 330px);
+    }
+
+    .orbit-ring-inner {
+      width: min(58vw, 245px);
+      border-color: rgba(255, 112, 158, 0.22);
+    }
+
+    .finale-decoration {
+      position: absolute;
+      z-index: 1;
+      color: #ff83aa;
+      font-size: 16px;
+      opacity: 0.75;
+      pointer-events: none;
+      animation: twinkle 2.6s ease-in-out infinite;
+    }
+
+    .finale-star-one {
+      top: 12%;
+      left: 7%;
+    }
+
+    .finale-star-two {
+      top: 46%;
+      left: 1%;
+      font-size: 13px;
+      animation-delay: 0.6s;
+    }
+
+    .finale-star-three {
+      top: 10%;
+      right: 4%;
+      font-size: 20px;
+      animation-delay: 1.1s;
+    }
+
+    .finale-star-four {
+      right: 4%;
+      bottom: 18%;
+      animation-delay: 1.6s;
+    }
+
+    @keyframes twinkle {
+
+      0%,
+      100% {
+        opacity: 0.38;
+        transform: scale(0.92);
+      }
+
+      50% {
+        opacity: 0.95;
+        transform: scale(1.12);
+      }
+    }
+
+    .wish-bubble {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(96px, 26vw, 118px);
+      aspect-ratio: 1;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: #64364b;
+      font-family: inherit;
+      box-shadow: none;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, scale 0.3s ease;
+      animation: bubbleFloat 7s ease-in-out infinite alternate;
+      will-change: translate, scale;
+    }
+
+    .heart-bubble-shape {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      filter: drop-shadow(0 7px 8px rgba(214, 82, 133, 0.2));
+      transform-origin: 50% 70%;
+      transition: filter 0.25s ease, transform 0.25s ease;
+    }
+
+    .wish-bubble .message-title {
+      position: absolute;
+      z-index: 2;
+      bottom: 19px;
+      left: 50%;
+      max-width: calc(100% - 8px);
+      padding: 3px 9px 4px;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 99px;
+      background: linear-gradient(135deg, #fff8e9, #fff0d0);
+      color: #684331;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.1;
+      white-space: nowrap;
+      box-shadow: 0 3px 9px rgba(80, 42, 25, 0.24);
+      transform: translateX(-50%);
+    }
+
+    .bubble-kien {
+      animation-duration: 7.4s;
+    }
+
+    .bubble-minh {
+      animation-duration: 8.2s;
+    }
+
+    .bubble-ngan {
+      animation-duration: 6.8s;
+    }
+
+    .bubble-quy {
+      animation-duration: 8.6s;
+    }
+
+    .bubble-huy {
+      animation-duration: 7.8s;
+    }
+
+    .wish-bubble:active {
+      transform: scale(0.94);
+    }
+
+    .bubble-kien {
+      top: 11%;
+      left: 7%;
+      animation-delay: 0s;
+    }
+
+    .bubble-minh {
+      top: 13%;
+      right: 8%;
+      animation-delay: 0s;
+    }
+
+    .bubble-ngan {
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation-delay: 0s;
+    }
+
+    .bubble-quy {
+      bottom: 12%;
+      left: 11%;
+      animation-delay: 0s;
+    }
+
+    .bubble-huy {
+      right: 10%;
+      bottom: 10%;
+      animation-delay: 0s;
+    }
+
+    .wish-bubble:hover,
+    .wish-bubble:focus-visible {
+      z-index: 4;
+      outline: none;
+      transform: scale(1.08);
+    }
+
+    .wish-bubble:hover .heart-bubble-shape,
+    .wish-bubble:focus-visible .heart-bubble-shape {
+      filter: drop-shadow(0 10px 10px rgba(214, 82, 133, 0.32)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.9));
+      transform: translateY(-3px) rotate(-3deg) scale(1.06);
+    }
+
+    .wish-bubble:focus-visible .message-title {
+      outline: 2px solid #e7b54c;
+      outline-offset: 2px;
+    }
+
+    .bubble-ngan:hover,
+    .bubble-ngan:focus-visible {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    @keyframes bubbleFloat {
+
+      0%,
+      100% {
+        translate: 0 0;
+        scale: 1;
+        rotate: 0deg;
+      }
+
+      50% {
+        translate: 0 -14px;
+        scale: 1.015;
+        rotate: 0.4deg;
+      }
+    }
+
+    .bubble-particle-field {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .bubble-particle {
+      position: absolute;
+      bottom: -8%;
+      left: var(--bubble-left);
+      display: none;
+      width: var(--bubble-size);
+      aspect-ratio: 1;
+      border-radius: 0;
+      clip-path: polygon(50% 96%, 68% 80%, 85% 64%, 95% 49%, 98% 37%, 93% 26%, 85% 18%, 75% 14%, 64% 16%, 55% 23%, 50% 31%, 45% 23%, 36% 16%, 25% 14%, 15% 18%, 7% 26%, 2% 37%, 5% 49%, 15% 64%, 32% 80%);
+      background: radial-gradient(circle at 31% 25%, rgba(255, 255, 255, 0.9) 0 12%, rgba(255, 255, 255, 0.56) 23%, rgba(255, 169, 204, 0.48) 64%, rgba(255, 110, 160, 0.24) 100%);
+      filter: drop-shadow(0 1px 2px rgba(255, 255, 255, 0.95)) drop-shadow(0 4px 8px rgba(223, 75, 128, 0.22));
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .named-bubbles-stage.is-entering .intro-bubble {
+      display: block;
+      animation: introBubbleRise var(--bubble-duration) cubic-bezier(0.2, 0.72, 0.28, 1) var(--bubble-delay) both;
+    }
+
+    .named-bubbles-stage.is-floating .ambient-bubble {
+      display: block;
+      animation: ambientBubbleRise var(--bubble-duration) linear var(--bubble-delay) infinite;
+    }
+
+    .named-bubbles-stage.is-entering>.wish-bubble {
+      opacity: 0;
+      translate: 0 76px;
+      scale: 0.72;
+      animation: none;
+      pointer-events: none;
+    }
+
+    .named-bubbles-stage.is-entering>.wish-bubble.is-appearing {
+      animation: wishBubbleAppear var(--wish-appear-duration, 0.9s) cubic-bezier(0.22, 0.72, 0.22, 1) both;
+      pointer-events: auto;
+    }
+
+    @keyframes wishBubbleAppear {
+      0% {
+        opacity: 0;
+        translate: 0 76px;
+        scale: 0.72;
+      }
+
+      100% {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
+    }
+
+    @keyframes introBubbleRise {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.42);
+      }
+
+      15% {
+        opacity: 0.96;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--bubble-drift), -85vh, 0) scale(1.12);
+      }
+    }
+
+    @keyframes ambientBubbleRise {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.42);
+      }
+
+      14% {
+        opacity: 0.78;
+      }
+
+      68% {
+        opacity: 0.48;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--bubble-drift), -85vh, 0) scale(1.08);
+      }
+    }
+
+    .wish-bubble .message-copy {
+      display: none;
+    }
+
+    .wish-bubble.is-read::after {
+      content: "✓";
+      position: absolute;
+      z-index: 3;
+      top: 12px;
+      right: 14px;
+      display: grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border: 1px solid #ffffff;
+      border-radius: 50%;
+      background: #ff6f9b;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 3px 8px rgba(180, 69, 109, 0.2);
+    }
+
+    .finale-wish-tracker {
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 7px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.83);
+      color: #6e4053;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 5px 16px rgba(218, 105, 145, 0.14);
+    }
+
+    .tracker-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ffc0d2;
+      box-shadow: 0 0 0 4px rgba(255, 192, 210, 0.22);
+    }
+
+    .finale-wish-tracker.complete .tracker-dot {
+      background: #ff5c8a;
+      box-shadow: 0 0 0 4px rgba(255, 92, 138, 0.18);
+    }
+
+    .magazine-shell.finale-mode .nav-bar {
+      display: none;
+    }
+
+    .magazine-shell.is-fade-transitioning .nav-bar {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .magazine-shell.finale-mode {
+      background: var(--birthday-page-background);
+    }
+
+    .wish-modal {
+      padding: 16px;
+      background: rgba(255, 238, 246, 0.36);
+      opacity: 0;
+    }
+
+    .wish-modal.open {
+      display: flex;
+      opacity: 1;
+      animation: wishBackdropIn 0.32s ease-out both;
+    }
+
+    .wish-modal.closing {
+      display: flex;
+      opacity: 0;
+      pointer-events: none;
+      animation: wishBackdropOut 0.3s ease-in both;
+    }
+
+    .wish-modal-panel {
+      position: relative;
+      z-index: 2;
+      width: min(92vw, 560px);
+      height: auto;
+      max-height: 90dvh;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 14px;
+      padding: clamp(16px, 4vw, 26px);
+      overflow: hidden;
+      border-radius: 24px;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.24);
+      transform-origin: center;
+      will-change: transform, opacity;
+    }
+
+    .wish-modal-panel::before,
+    .wish-modal-panel::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+      pointer-events: none;
+    }
+
+    .wish-modal-panel::before {
+      z-index: 1;
+      inset: 3% 9%;
+      background: linear-gradient(145deg, #fff9fc, #ffd7e7 58%, #fff0f6);
+      -webkit-clip-path: polygon(50% 96%, 68% 80%, 85% 64%, 95% 49%, 98% 37%, 93% 26%, 85% 18%, 75% 14%, 64% 16%, 55% 23%, 50% 31%, 45% 23%, 36% 16%, 25% 14%, 15% 18%, 7% 26%, 2% 37%, 5% 49%, 15% 64%, 32% 80%);
+      clip-path: polygon(50% 96%, 68% 80%, 85% 64%, 95% 49%, 98% 37%, 93% 26%, 85% 18%, 75% 14%, 64% 16%, 55% 23%, 50% 31%, 45% 23%, 36% 16%, 25% 14%, 15% 18%, 7% 26%, 2% 37%, 5% 49%, 15% 64%, 32% 80%);
+      opacity: 0;
+    }
+
+    .wish-modal-panel::after {
+      z-index: 0;
+      border: 2px solid rgba(255, 255, 255, 0.98);
+      border-radius: 24px;
+      background: linear-gradient(145deg, #fffafd, #fff0f6 60%, #ffe7f0);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.98),
+        inset 0 -24px 36px rgba(173, 82, 119, 0.12),
+        0 2px 5px rgba(66, 30, 45, 0.08),
+        0 12px 24px rgba(82, 34, 53, 0.12),
+        0 30px 58px rgba(188, 77, 123, 0.26);
+      opacity: 0;
+    }
+
+    .wish-modal.open .wish-modal-panel {
+      animation: wishBubbleExpand 0.84s cubic-bezier(0.2, 0.72, 0.2, 1) both;
+    }
+
+    .wish-modal.open .wish-modal-panel::before {
+      animation: wishHeartBloom 0.52s ease-out both;
+    }
+
+    .wish-modal.open .wish-modal-panel::after {
+      animation: wishPaperReveal 0.42s ease-out 0.2s both;
+    }
+
+    .wish-modal.open .wish-modal-header>div {
+      animation: wishLetterFlyOut 0.54s cubic-bezier(0.16, 0.82, 0.2, 1) 0.16s both;
+    }
+
+    .wish-modal.open .wish-modal-message {
+      animation: wishLetterFlyOut 0.56s cubic-bezier(0.16, 0.82, 0.2, 1) 0.24s both;
+    }
+
+    .wish-modal.open .wish-gallery {
+      animation: wishLetterFlyOut 0.56s cubic-bezier(0.16, 0.82, 0.2, 1) 0.28s both;
+    }
+
+    .wish-modal.closing .wish-modal-panel {
+      animation: wishBubbleShrink 0.32s cubic-bezier(0.4, 0, 0.6, 1) both;
+    }
+
+    .wish-modal.closing .wish-modal-panel::before {
+      animation: wishHeartBloomClose 0.32s ease-in both;
+    }
+
+    .wish-modal.closing .wish-modal-panel::after {
+      animation: wishPaperHide 0.14s ease-in both;
+    }
+
+    .wish-modal.closing .wish-modal-header>div,
+    .wish-modal.closing .wish-modal-message,
+    .wish-modal.closing .wish-gallery {
+      animation: wishLetterFlyIn 0.22s ease-in both;
+    }
+
+    .wish-open-firework {
+      position: absolute;
+      z-index: 1;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .wish-open-firework::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      border-radius: 50%;
+      box-shadow: 0 0 14px rgba(255, 113, 165, 0.72);
+      transform: translate(-50%, -50%) scale(0.25);
+      animation: wishTapRing 0.58s ease-out both;
+    }
+
+    .wish-open-firework i {
+      position: absolute;
+      top: -3px;
+      left: -3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff6598;
+      box-shadow: 0 0 9px rgba(255, 255, 255, 0.9);
+      animation: wishTapSpark 0.86s cubic-bezier(0.14, 0.72, 0.2, 1) var(--spark-delay, 0ms) both;
+    }
+
+    .wish-open-firework i:nth-child(4n) {
+      background: #ffd45e;
+    }
+
+    .wish-open-firework i:nth-child(4n + 1) {
+      background: #bd8df0;
+    }
+
+    .wish-open-firework i:nth-child(3n) {
+      width: 4px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    @keyframes wishBackdropIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes wishBackdropOut {
+      from {
+        opacity: 1;
+      }
+
+      to {
+        opacity: 0;
+      }
+    }
+
+    @keyframes wishHeartBloom {
+
+      0%,
+      18% {
+        opacity: 0.94;
+        transform: scale(0.92);
+      }
+
+      72% {
+        opacity: 0.82;
+        transform: scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(1.06);
+      }
+    }
+
+    @keyframes wishHeartBloomClose {
+      0% {
+        opacity: 0;
+        transform: scale(1.06);
+      }
+
+      45%,
+      100% {
+        opacity: 0.94;
+        transform: scale(0.92);
+      }
+    }
+
+    @keyframes wishPaperReveal {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes wishPaperHide {
+      from {
+        opacity: 1;
+      }
+
+      to {
+        opacity: 0;
+      }
+    }
+
+    @keyframes wishBubbleExpand {
+      0% {
+        opacity: 0;
+        transform: scale(0.24) rotate(-3deg);
+      }
+
+      74% {
+        opacity: 1;
+        transform: scale(1.005) rotate(0.1deg);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+      }
+    }
+
+    @keyframes wishBubbleShrink {
+      from {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      to {
+        opacity: 0;
+        transform: scale(0.24);
+      }
+    }
+
+    @keyframes wishLetterFlyOut {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 30px, 0) scale(0.78);
+      }
+
+      68% {
+        opacity: 1;
+        transform: translate3d(0, -4px, 0) scale(1.006);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes wishLetterFlyIn {
+      from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      to {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0) scale(0.76);
+      }
+    }
+
+    @keyframes wishTapRing {
+      from {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.25);
+      }
+
+      to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(4.4);
+      }
+    }
+
+    @keyframes wishTapSpark {
+      0% {
+        opacity: 0;
+        transform: rotate(var(--spark-angle)) translateY(0) scale(0.3);
+      }
+
+      16% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        transform: rotate(var(--spark-angle)) translateY(-68px) scale(0.12);
+      }
+    }
+
+    .wish-modal-header {
+      width: 100%;
+      z-index: 2;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .wish-modal-title {
+      margin: 0;
+      color: #63364a;
+      font-size: clamp(16px, 4.5vw, 20px);
+    }
+
+    .wish-modal-close {
+      position: absolute;
+      top: 20px;
+      right: 22px;
+      width: 27px;
+      height: 27px;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      opacity: 0.45;
+    }
+
+    .wish-modal-message {
+      width: 100%;
+      z-index: 2;
+      max-height: 28dvh;
+      overflow-y: auto;
+      margin: 0;
+      padding: clamp(12px, 3vw, 16px);
+      border: 0;
+      border-radius: 14px 14px 8px 8px;
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.98), rgba(255, 249, 252, 0.96));
+      box-shadow: 0 10px 24px rgba(102, 52, 72, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      color: #553246;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: left;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #f49aba transparent;
+    }
+
+    .wish-gallery {
+      z-index: 2;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 120px;
+      max-height: 42dvh;
+      padding: 10px;
+      gap: 10px;
+      overflow-y: auto;
+      border-radius: 16px;
+      background: #fff0f5;
+    }
+
+    .wish-photo {
+      width: 100%;
+      border: 2px solid #ffffff;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 4px 12px rgba(74, 32, 48, 0.1);
+    }
+
+    .wish-photo img {
+      width: 100%;
+      height: auto;
+      max-height: 42dvh;
+      border-radius: 9px;
+      object-fit: contain;
+    }
+
+    .wish-photo.is-missing {
+      min-height: 0;
+      aspect-ratio: auto;
+      padding: 6px;
+    }
+
+    .wish-photo-placeholder {
+      font-size: 9px;
+      line-height: 1.3;
+    }
+
+    .wish-modal-hint {
+      position: absolute;
+      z-index: 3;
+      bottom: max(28px, env(safe-area-inset-bottom));
+      left: 50%;
+      margin: 0;
+      max-width: min(92vw, 560px);
+      padding: 8px 14px;
+      border: 0;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 5px 18px rgba(103, 50, 72, 0.14);
+      color: #71374f;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    @media (max-width: 360px) {
+      .gratitude-slide {
+        padding-right: 12px;
+        padding-left: 12px;
+      }
+
+      .named-bubbles-stage {
+        min-height: 320px;
+      }
+
+      .wish-bubble {
+        width: 88px;
+      }
+
+      .wish-modal-panel {
+        width: 92vw;
+        padding: 14px;
+      }
+    }
+
+    @media (max-height: 700px) {
+      .gratitude-slide {
+        padding-top: 18px;
+        padding-bottom: 16px;
+        gap: 2px;
+      }
+
+      .finale-top-header {
+        margin-top: 20px;
+      }
+
+      .named-bubbles-stage {
+        min-height: 300px;
+      }
+
+      .wish-bubble {
+        width: clamp(84px, 23vw, 102px);
+      }
+    }
+
+    .wish-modal.wishes-complete .wish-modal-panel {
+      gap: 10px;
+      padding: clamp(14px, 4vw, 24px);
+    }
+
+    .wish-modal.wishes-complete .wish-modal-message {
+      max-height: 28dvh;
+    }
+
+    .wish-modal.wishes-complete .wish-gallery {
+      max-height: min(38dvh, 320px);
+    }
+
+    @media (max-width: 480px) {
+      .wish-modal {
+        padding: 10px;
+      }
+
+      .wish-modal-panel {
+        width: 100%;
+        max-height: min(82dvh, calc(100dvh - 120px));
+        gap: 8px;
+        padding: clamp(12px, 3.6vw, 16px);
+        border-radius: 20px;
+      }
+
+      .wish-modal-panel::before {
+        inset: 4% 9%;
+      }
+
+      .wish-modal-panel::after {
+        border-radius: 20px;
+      }
+
+      .wish-modal-close {
+        top: 10px;
+        right: 10px;
+        width: 30px;
+        height: 30px;
+        font-size: 22px;
+      }
+
+      .wish-modal-message {
+        max-height: min(24dvh, 180px);
+        padding: 10px 12px;
+        font-size: clamp(12px, 3.3vw, 13px);
+      }
+
+      .wish-gallery {
+        min-height: clamp(88px, 16dvh, 120px);
+        max-height: min(32dvh, 250px);
+        padding: 7px;
+        gap: 8px;
+      }
+
+      .wish-photo img {
+        max-height: 28dvh;
+      }
+
+      .wish-gallery-empty {
+        min-height: 80px;
+        padding: 12px;
+      }
+
+      .wish-modal-hint {
+        bottom: max(12px, env(safe-area-inset-bottom));
+        width: calc(100vw - 28px);
+        max-width: 420px;
+        padding: 7px 10px;
+        font-size: 10px;
+      }
+
+      .wish-modal.wishes-complete .wish-modal-panel {
+        gap: 8px;
+        padding: clamp(12px, 3.6vw, 16px);
+      }
+
+      .wish-modal.wishes-complete .wish-modal-message {
+        max-height: min(24dvh, 180px);
+      }
+
+      .wish-modal.wishes-complete .wish-gallery {
+        max-height: min(32dvh, 250px);
+      }
+    }
+
+    @media (max-width: 480px) and (max-height: 620px) {
+      .wish-modal-panel {
+        max-height: calc(100dvh - 112px);
+      }
+
+      .wish-modal-message {
+        max-height: 20dvh;
+      }
+
+      .wish-gallery {
+        min-height: 70px;
+        max-height: 25dvh;
+      }
+
+      .wish-modal.wishes-complete .wish-modal-message {
+        max-height: 20dvh;
+      }
+
+      .wish-modal.wishes-complete .wish-gallery {
+        max-height: 25dvh;
+      }
+    }
+
+    .wish-modal-message.typing::after {
+      content: "▍";
+      display: inline-block;
+      margin-left: 2px;
+      color: #ed4f83;
+      animation: typingCursor 0.8s steps(2, end) infinite;
+    }
+
+    @keyframes typingCursor {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .named-bubbles-stage.is-bursting::after {
+      content: "";
+      position: absolute;
+      z-index: 5;
+      top: 50%;
+      left: 50%;
+      width: 22px;
+      aspect-ratio: 1;
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 50%;
+      box-shadow: 0 0 22px 8px rgba(255, 122, 166, 0.32);
+      pointer-events: none;
+      animation: stageBurst 1.3s ease-out both;
+    }
+
+    .wish-bubble.is-popping {
+      z-index: 6;
+      pointer-events: none;
+      animation: bubblePop 0.9s cubic-bezier(0.2, 0.75, 0.22, 1) var(--pop-delay, 0ms) forwards;
+    }
+
+    .bubble-pop-burst {
+      position: absolute;
+      z-index: 7;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+
+    .bubble-pop-burst::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 14px rgba(255, 100, 151, 0.65);
+      animation: burstRing 0.95s ease-out both;
+    }
+
+    .bubble-pop-burst i {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff6e9d;
+      animation: burstParticle 1s cubic-bezier(0.14, 0.72, 0.2, 1) both;
+    }
+
+    .bubble-pop-burst i:nth-child(3n) {
+      background: #ffd45e;
+    }
+
+    .bubble-pop-burst i:nth-child(3n + 1) {
+      background: #bd8df0;
+    }
+
+    .bubble-pop-burst i:nth-child(4n) {
+      width: 5px;
+      height: 9px;
+      border-radius: 3px;
+    }
+
+    @keyframes bubblePop {
+      0% {
+        opacity: 1;
+        scale: 1;
+      }
+
+      32% {
+        opacity: 1;
+        scale: 1.23;
+      }
+
+      100% {
+        opacity: 0;
+        scale: 0.04;
+      }
+    }
+
+    @keyframes stageBurst {
+      0% {
+        opacity: 1;
+        scale: 0.3;
+      }
+
+      100% {
+        opacity: 0;
+        scale: 20;
+      }
+    }
+
+    @keyframes burstRing {
+      0% {
+        opacity: 1;
+        scale: 0.3;
+      }
+
+      100% {
+        opacity: 0;
+        scale: 5;
+      }
+    }
+
+    @keyframes burstParticle {
+      0% {
+        opacity: 1;
+        transform: rotate(var(--burst-angle)) translateX(3px) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: rotate(var(--burst-angle)) translateX(50px) scale(0.15);
+      }
+    }
+
+    .birthday-finale-slide {
+      position: relative;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 24px 28px;
+      overflow: hidden;
+      isolation: isolate;
+      background: transparent;
+    }
+
+    .birthday-finale-slide.active {
+      animation: birthdayPageReveal 0.9s ease-out both;
+    }
+
+    @keyframes birthdayPageReveal {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .birthday-back-btn {
+      max-width: calc(100% - 32px);
+    }
+
+    .birthday-orbit {
+      position: absolute;
+      z-index: 0;
+      top: 50%;
+      left: 50%;
+      aspect-ratio: 1;
+      border: 2px dashed rgba(255, 112, 158, 0.26);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+
+    .birthday-orbit-outer {
+      width: min(76vw, 330px);
+    }
+
+    .birthday-orbit-inner {
+      width: min(54vw, 235px);
+      border-color: rgba(255, 112, 158, 0.2);
+    }
+
+    .birthday-decoration {
+      position: absolute;
+      z-index: 1;
+      color: #ff9bb8;
+      font-size: 19px;
+      opacity: 0.8;
+      pointer-events: none;
+      animation: birthdayDecorationTwinkle 2.8s ease-in-out infinite;
+    }
+
+    .birthday-star-top {
+      top: 5%;
+      left: 11%;
+      color: #ffb2c8;
+      font-size: 16px;
+    }
+
+    .birthday-heart-top {
+      top: 12%;
+      right: 11%;
+      font-size: 22px;
+      animation-delay: -0.8s;
+    }
+
+    .birthday-flower-left {
+      top: 48%;
+      left: 8%;
+      font-size: 18px;
+      animation-delay: -1.4s;
+    }
+
+    .birthday-heart-low {
+      bottom: 15%;
+      left: 12%;
+      font-size: 20px;
+      animation-delay: -2s;
+    }
+
+    .birthday-star-right {
+      top: 54%;
+      right: 8%;
+      font-size: 17px;
+      animation-delay: -0.5s;
+    }
+
+    .birthday-star-low {
+      right: 13%;
+      bottom: 9%;
+      font-size: 20px;
+      animation-delay: -1.8s;
+    }
+
+    .birthday-card {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 390px);
+      padding: 18px 12px 24px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(28px) scale(0.92);
+    }
+
+    .birthday-finale-slide.is-revealed .birthday-card {
+      animation: birthdayCardEnter 1.2s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .birthday-eyebrow {
+      display: block;
+      padding: 0;
+      color: #c05b7b;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .birthday-finale-slide .birthday-cake {
+      margin: 0;
+      font-size: clamp(42px, 12vw, 56px);
+      line-height: 1.1;
+      filter: drop-shadow(0 8px 8px rgba(185, 76, 117, 0.15));
+      animation: none;
+    }
+
+    .birthday-cake-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      margin-bottom: 17px;
+      color: #ff8bac;
+      font-size: 20px;
+    }
+
+    .birthday-finale-slide .birthday-title {
+      margin: 8px 0 0;
+      color: #f04b7d;
+      font-size: clamp(29px, 8vw, 37px);
+      font-style: italic;
+      line-height: 1.18;
+      letter-spacing: 0.2px;
+      text-shadow: 0 4px 12px rgba(240, 75, 125, 0.12);
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .birthday-finale-slide .birthday-name {
+      margin: 2px 0 0;
+      background: linear-gradient(100deg, #76213f 0%, #b9295d 48%, #f04579 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      font-size: clamp(46px, 14.5vw, 68px);
+      line-height: 1.1;
+      text-shadow: 0 5px 18px rgba(237, 79, 131, 0.2);
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .birthday-finale-slide .birthday-message {
+      width: 100%;
+      max-width: 350px;
+      margin: 18px auto 0;
+      padding: clamp(12px, 3vw, 16px) clamp(14px, 4vw, 20px);
+      border: 1px solid rgba(255, 155, 184, 0.68);
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 247, 250, 0.84));
+      color: #75485a;
+      font-size: clamp(12px, 3.6vw, 15px);
+      font-weight: 700;
+      line-height: 1.65;
+      white-space: pre-line;
+      text-wrap: pretty;
+      box-shadow: 0 8px 22px rgba(226, 101, 144, 0.1);
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .birthday-photo-frame {
+      width: min(76vw, 280px);
+      height: clamp(112px, 22vh, 172px);
+      margin: 16px auto 0;
+      padding: 5px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow:
+        0 3px 7px rgba(89, 43, 61, 0.08),
+        0 12px 26px rgba(115, 48, 74, 0.14),
+        0 24px 44px rgba(212, 91, 135, 0.17),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      opacity: 0;
+      transform: translateY(18px) scale(0.94);
+    }
+
+    .birthday-photo-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+
+    .birthday-finale-slide .birthday-wish-stamp {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 9px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.72);
+      color: #c54470;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      box-shadow: 0 8px 20px rgba(230, 71, 123, 0.12);
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .birthday-finale-slide.is-revealed .birthday-cake {
+      animation: cakeBounce 2.2s ease-in-out 0.3s infinite;
+    }
+
+    .birthday-finale-slide.is-revealed .birthday-title {
+      animation: birthdayTextReveal 0.9s ease-out 0.45s both;
+    }
+
+    .birthday-finale-slide.is-revealed .birthday-name {
+      animation: birthdayTextReveal 0.95s ease-out 0.75s both;
+    }
+
+    .birthday-finale-slide.is-revealed .birthday-message {
+      animation: birthdayTextReveal 0.95s ease-out 1.05s both;
+    }
+
+    .birthday-finale-slide.is-revealed .birthday-photo-frame {
+      animation: birthdayPhotoEnter 1s cubic-bezier(.2, .8, .2, 1) 1.3s both;
+    }
+
+    .birthday-finale-slide.is-revealed .birthday-wish-stamp {
+      animation: birthdayTextReveal 0.9s ease-out 1.5s both;
+    }
+
+    @keyframes birthdayPhotoEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.94);
+      }
+
+      70% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.015);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes birthdayDecorationTwinkle {
+
+      0%,
+      100% {
+        opacity: 0.4;
+        transform: scale(0.88) rotate(-8deg);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.18) rotate(8deg);
+      }
+    }
+
+    .confetti-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -18px;
+      width: 9px;
+      height: 15px;
+      border-radius: 3px;
+      background: #ff6e9d;
+      animation: confettiFall var(--fall-time, 6s) linear var(--fall-delay, 0s) infinite;
+    }
+
+    .confetti-piece:nth-child(1) {
+      left: 3%;
+      --fall-time: 5.7s;
+      --fall-delay: -2s;
+    }
+
+    .confetti-piece:nth-child(2) {
+      left: 9%;
+      --fall-time: 7.2s;
+      --fall-delay: -5s;
+      background: #ffd45e;
+    }
+
+    .confetti-piece:nth-child(3) {
+      left: 15%;
+      --fall-time: 6.1s;
+      --fall-delay: -1s;
+      background: #b893ef;
+    }
+
+    .confetti-piece:nth-child(4) {
+      left: 21%;
+      --fall-time: 7.6s;
+      --fall-delay: -4s;
+      background: #ff93b5;
+    }
+
+    .confetti-piece:nth-child(5) {
+      left: 27%;
+      --fall-time: 5.9s;
+      --fall-delay: -3s;
+      background: #65c9b5;
+    }
+
+    .confetti-piece:nth-child(6) {
+      left: 33%;
+      --fall-time: 7s;
+      --fall-delay: -6s;
+      background: #ffd45e;
+    }
+
+    .confetti-piece:nth-child(7) {
+      left: 39%;
+      --fall-time: 6.6s;
+      --fall-delay: -1.5s;
+      background: #b893ef;
+    }
+
+    .confetti-piece:nth-child(8) {
+      left: 45%;
+      --fall-time: 5.8s;
+      --fall-delay: -4.8s;
+    }
+
+    .confetti-piece:nth-child(9) {
+      left: 51%;
+      --fall-time: 7.4s;
+      --fall-delay: -2.8s;
+      background: #ffd45e;
+    }
+
+    .confetti-piece:nth-child(10) {
+      left: 57%;
+      --fall-time: 6.2s;
+      --fall-delay: -5.6s;
+      background: #65c9b5;
+    }
+
+    .confetti-piece:nth-child(11) {
+      left: 63%;
+      --fall-time: 7.1s;
+      --fall-delay: -1.8s;
+      background: #b893ef;
+    }
+
+    .confetti-piece:nth-child(12) {
+      left: 69%;
+      --fall-time: 5.6s;
+      --fall-delay: -3.7s;
+      background: #ffd45e;
+    }
+
+    .confetti-piece:nth-child(13) {
+      left: 75%;
+      --fall-time: 6.8s;
+      --fall-delay: -5.2s;
+    }
+
+    .confetti-piece:nth-child(14) {
+      left: 81%;
+      --fall-time: 7.5s;
+      --fall-delay: -2.2s;
+      background: #65c9b5;
+    }
+
+    .confetti-piece:nth-child(15) {
+      left: 87%;
+      --fall-time: 5.9s;
+      --fall-delay: -4.2s;
+      background: #ffd45e;
+    }
+
+    .confetti-piece:nth-child(16) {
+      left: 93%;
+      --fall-time: 6.4s;
+      --fall-delay: -0.8s;
+      background: #b893ef;
+    }
+
+    .confetti-piece:nth-child(17) {
+      left: 6%;
+      --fall-time: 7.8s;
+      --fall-delay: -6.8s;
+      background: #65c9b5;
+    }
+
+    .confetti-piece:nth-child(18) {
+      left: 96%;
+      --fall-time: 6.9s;
+      --fall-delay: -3.1s;
+      background: #ff93b5;
+    }
+
+    .birthday-firework {
+      position: absolute;
+      z-index: 1;
+      width: clamp(82px, 24vw, 126px);
+      aspect-ratio: 1;
+      pointer-events: none;
+    }
+
+    .birthday-firework::before,
+    .birthday-firework::after {
+      content: "";
+      position: absolute;
+      inset: 6%;
+      border-radius: 50%;
+      opacity: 0;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.98));
+      mix-blend-mode: screen;
+      background:
+        radial-gradient(circle at 50% 0%, #fff 0 3px, transparent 4px),
+        radial-gradient(circle at 85% 15%, #ff3f80 0 3.5px, transparent 5px),
+        radial-gradient(circle at 100% 50%, #ffc928 0 3px, transparent 4.5px),
+        radial-gradient(circle at 85% 85%, #fff 0 3.5px, transparent 5px),
+        radial-gradient(circle at 50% 100%, #a56cf0 0 3px, transparent 4.5px),
+        radial-gradient(circle at 15% 85%, #fff 0 3.5px, transparent 5px),
+        radial-gradient(circle at 0% 50%, #ff4f91 0 3px, transparent 4.5px),
+        radial-gradient(circle at 15% 15%, #ffd64a 0 3.5px, transparent 5px),
+        radial-gradient(circle at 28% 4%, #ff91b3 0 2.5px, transparent 4px),
+        radial-gradient(circle at 96% 28%, #fff 0 3px, transparent 4.5px),
+        radial-gradient(circle at 72% 96%, #ff6f9e 0 2.5px, transparent 4px),
+        radial-gradient(circle at 4% 72%, #ffe17c 0 3px, transparent 4.5px);
+      animation: fireworkBloom 2.4s ease-out var(--firework-delay, 0s) infinite;
+    }
+
+    .birthday-firework::after {
+      background:
+        radial-gradient(circle at 50% 0%, #ff4f91 0 3px, transparent 4.5px),
+        radial-gradient(circle at 85% 15%, #fff 0 3.5px, transparent 5px),
+        radial-gradient(circle at 100% 50%, #a56cf0 0 3px, transparent 4.5px),
+        radial-gradient(circle at 85% 85%, #ffc928 0 3.5px, transparent 5px),
+        radial-gradient(circle at 50% 100%, #fff 0 3px, transparent 4.5px),
+        radial-gradient(circle at 15% 85%, #ff3f80 0 3.5px, transparent 5px),
+        radial-gradient(circle at 0% 50%, #ffd64a 0 3px, transparent 4.5px),
+        radial-gradient(circle at 15% 15%, #fff 0 3.5px, transparent 5px),
+        radial-gradient(circle at 72% 4%, #ffe17c 0 2.5px, transparent 4px),
+        radial-gradient(circle at 96% 72%, #ff91b3 0 3px, transparent 4.5px),
+        radial-gradient(circle at 28% 96%, #fff 0 2.5px, transparent 4px),
+        radial-gradient(circle at 4% 28%, #ff6f9e 0 3px, transparent 4.5px);
+      animation-delay: calc(var(--firework-delay, 0s) + 0.95s);
+    }
+
+    .firework-left {
+      top: 15%;
+      left: 4%;
+      --firework-delay: -0.3s;
+    }
+
+    .firework-right {
+      top: 19%;
+      right: 4%;
+      --firework-delay: -1.1s;
+    }
+
+    .firework-top {
+      top: 5%;
+      left: 44%;
+      scale: 0.7;
+      --firework-delay: -1.5s;
+    }
+
+    .firework-low {
+      bottom: 11%;
+      left: 9%;
+      scale: 0.82;
+      --firework-delay: -0.75s;
+    }
+
+    .firework-mid-right {
+      top: 42%;
+      right: 1%;
+      scale: 0.78;
+      --firework-delay: -1.9s;
+    }
+
+    .firework-bottom-right {
+      right: 8%;
+      bottom: 7%;
+      scale: 0.7;
+      --firework-delay: -0.45s;
+    }
+
+    .firework-upper-left {
+      top: 29%;
+      left: 17%;
+      scale: 0.62;
+      --firework-delay: -1.25s;
+    }
+
+    .firework-upper-right {
+      top: 31%;
+      right: 16%;
+      scale: 0.66;
+      --firework-delay: -2.1s;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-4vh) rotate(0deg);
+        opacity: 0;
+      }
+
+      12% {
+        opacity: 1;
+      }
+
+      88% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(112vh) rotate(740deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fireworkBloom {
+      0% {
+        opacity: 0;
+        transform: scale(0.08) rotate(0deg);
+      }
+
+      18% {
+        opacity: 1;
+      }
+
+      78% {
+        opacity: 0.92;
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(1.12) rotate(35deg);
+      }
+    }
+
+    @keyframes cakeBounce {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-2deg);
+      }
+
+      50% {
+        transform: translateY(-8px) rotate(2deg);
+      }
+    }
+
+    @keyframes birthdayCardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.92);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes birthdayTextReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 360px) {
+      .birthday-finale-slide {
+        padding: 52px 18px 18px;
+      }
+
+      .birthday-card {
+        padding: 12px 6px 18px;
+      }
+
+      .birthday-finale-slide .birthday-message {
+        margin-top: 11px;
+        padding: 11px 12px;
+        border-radius: 16px;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+    }
+
+    @media (max-height: 700px) {
+      .birthday-finale-slide {
+        padding-top: 56px;
+        padding-bottom: 18px;
+      }
+
+      .birthday-card {
+        padding-top: 10px;
+        padding-bottom: 12px;
+      }
+
+      .birthday-finale-slide .birthday-cake {
+        margin-top: 7px;
+        font-size: 48px;
+      }
+
+      .birthday-finale-slide .birthday-message {
+        margin-top: 9px;
+        padding: 10px 14px;
+        line-height: 1.45;
+      }
+
+      .birthday-photo-frame {
+        height: clamp(96px, 18vh, 128px);
+        margin-top: 10px;
+      }
+
+      .birthday-finale-slide .birthday-wish-stamp {
+        margin-top: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .wish-modal.open,
+      .wish-modal.closing,
+      .wish-modal.open .wish-modal-panel,
+      .wish-modal.closing .wish-modal-panel,
+      .wish-modal.open .wish-modal-panel::before,
+      .wish-modal.open .wish-modal-panel::after,
+      .wish-modal.closing .wish-modal-panel::before,
+      .wish-modal.closing .wish-modal-panel::after,
+      .wish-modal.open .wish-modal-header>div,
+      .wish-modal.open .wish-modal-message,
+      .wish-modal.open .wish-gallery,
+      .wish-modal.closing .wish-modal-header>div,
+      .wish-modal.closing .wish-modal-message,
+      .wish-modal.closing .wish-gallery,
+      .wish-bubble,
+      .named-bubbles-stage.is-entering .intro-bubble,
+      .named-bubbles-stage.is-floating .ambient-bubble,
+      .named-bubbles-stage.is-entering>.wish-bubble.is-appearing,
+      .wish-bubble.is-popping,
+      .named-bubbles-stage.is-bursting::after,
+      .bubble-pop-burst::before,
+      .bubble-pop-burst i,
+      .wish-modal-message.typing::after,
+      .wish-open-firework::before,
+      .wish-open-firework i,
+      .birthday-firework::before,
+      .birthday-firework::after,
+      .birthday-finale-slide .birthday-cake,
+      .birthday-decoration,
+      .confetti-piece,
+      .birthday-card,
+      .birthday-photo-frame,
+      .slide.active.is-fading-out,
+      .slide.active.is-fading-in,
+      .dad-video-slide.active,
+      .dad-video-slide.active.is-fading-out,
+      .dad-video-slide.active.is-fading-in,
+      .gratitude-slide.active,
+      .birthday-finale-slide.active,
+      .duck-intro-duck,
+      .duck-intro-caption,
+      .duck-intro-birthday,
+      .duck-intro-firework,
+      .duck-intro-star,
+      .duck-intro.is-visible::before,
+      .duck-intro.is-visible .duck-intro-content {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        animation-delay: 0ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .duck-intro {
+        transition-duration: 0.01ms;
+      }
+
+      .birthday-finale-slide.is-revealed .birthday-title,
+      .birthday-finale-slide.is-revealed .birthday-name,
+      .birthday-finale-slide.is-revealed .birthday-message,
+      .birthday-finale-slide.is-revealed .birthday-photo-frame,
+      .birthday-finale-slide.is-revealed .birthday-wish-stamp {
+        animation-delay: 0ms !important;
+      }
+    }
   </style>
 </head>
 
@@ -1519,6 +3898,58 @@
         <p class="error-msg" id="errorMsg"></p>
         <button type="submit" class="login-submit-btn">Submit</button>
       </form>
+    </div>
+  </div>
+  <div class="duck-intro" id="duckIntro" aria-hidden="true">
+    <span class="duck-intro-firework duck-firework-one" aria-hidden="true"></span>
+    <span class="duck-intro-firework duck-firework-two" aria-hidden="true"></span>
+    <span class="duck-intro-firework duck-firework-three" aria-hidden="true"></span>
+    <span class="duck-intro-firework duck-firework-four" aria-hidden="true"></span>
+    <span class="duck-intro-firework duck-firework-five" aria-hidden="true"></span>
+    <span class="duck-intro-star duck-star-one" aria-hidden="true">✦</span>
+    <span class="duck-intro-star duck-star-two" aria-hidden="true">♡</span>
+    <div class="duck-intro-content" role="status" aria-live="polite">
+      <div class="duck-intro-caption">it's timeee</div>
+      <div class="duck-intro-birthday">
+        <span class="duck-birthday-sparkle" aria-hidden="true">✦</span>
+        <div class="duck-intro-birthday-copy">
+          <span>Happy Birthday</span>
+          <strong>Chihuahua!</strong>
+        </div>
+        <span class="duck-birthday-sparkle" aria-hidden="true">✦</span>
+      </div>
+      <svg class="duck-intro-duck" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="100" cy="176" rx="47" ry="7" fill="rgba(25,11,15,.18)" />
+        <path d="M78 151v13c-9 3-13 7-10 10h30c4-2 2-6-5-9l-2-14M121 151v13c9 3 13 7 10 10h-30c-4-2-2-6 5-9l2-14"
+          fill="#f28b35" />
+        <ellipse cx="100" cy="132" rx="53" ry="40" fill="#fffefa" stroke="#e8e2d9" stroke-width="2" />
+        <ellipse cx="61" cy="132" rx="16" ry="21" fill="#fffefa" stroke="#e8e2d9" stroke-width="2"
+          transform="rotate(19 61 132)" />
+        <ellipse cx="139" cy="132" rx="16" ry="21" fill="#fffefa" stroke="#e8e2d9" stroke-width="2"
+          transform="rotate(-19 139 132)" />
+        <circle cx="100" cy="77" r="48" fill="#fffefa" stroke="#e8e2d9" stroke-width="2" />
+        <path d="M82 39c-8-15 2-23 10-12 4-14 15-10 12 3 11-10 18-2 9 11" fill="#fffefa" stroke="#e8e2d9"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M128 38c-10-10-19-5-12 3l14 4-1-5m3-2c10-10 19-5 12 3l-14 4 1-5" fill="#ff80aa" stroke="#e65f8b"
+          stroke-width="1.5" stroke-linejoin="round" />
+        <circle cx="131" cy="40" r="3.5" fill="#ffb5cb" stroke="#e65f8b" stroke-width="1" />
+        <path d="M72 59q9-8 18-2M111 56q9-8 17-1" fill="none" stroke="#77716d" stroke-width="3"
+          stroke-linecap="round" />
+        <ellipse cx="82" cy="70" rx="9" ry="12" fill="#fff" stroke="#ded8d1" stroke-width="1.5" />
+        <ellipse cx="118" cy="70" rx="9" ry="12" fill="#fff" stroke="#ded8d1" stroke-width="1.5" />
+        <circle cx="87" cy="72" r="4.5" fill="#302b29" />
+        <circle cx="113" cy="72" r="4.5" fill="#302b29" />
+        <circle cx="88.5" cy="70.5" r="1.4" fill="#fff" />
+        <circle cx="114.5" cy="70.5" r="1.4" fill="#fff" />
+        <circle cx="64" cy="88" r="6" fill="#ffb5b8" opacity=".72" />
+        <circle cx="136" cy="88" r="6" fill="#ffb5b8" opacity=".72" />
+        <path d="M70 88q30-13 60 0-3 21-30 25-27-4-30-25" fill="#f59a45" stroke="#df7933" stroke-width="2"
+          stroke-linejoin="round" />
+        <path d="M76 91q24 8 48 0" fill="none" stroke="#d97432" stroke-width="2" stroke-linecap="round" />
+        <path d="M91 101q9 5 18 0-1 9-9 10-8-1-9-10" fill="#ff7f9d" />
+        <path d="M78 127q10 10 20 4M122 131q8 6 14-2" fill="none" stroke="#e8e2d9" stroke-width="2.5"
+          stroke-linecap="round" />
+      </svg>
     </div>
   </div>
   <!-- ================= TRANG 1: BÌA TẠP CHÍ ================= -->
@@ -1608,26 +4039,35 @@
 
         <div class="carousel-track" id="cuteTrack">
           <!-- MUỐN THÊM/BỚT ẢNH CHỈ CẦN COPY HOẶC XÓA TỪNG THẺ DIV DƯỚI ĐÂY -->
-          <div class="carousel-item" data-caption="1234">
+          <div class="carousel-item" data-caption="Chihomo">
             <img src="anh9.jpg" alt="Khoảnh khắc 1" />
           </div>
-          <div class="carousel-item" data-caption="N424">
+          <div class="carousel-item" data-caption="Sigma girl">
             <img src="anh10.jpg" alt="Khoảnh khắc 2" />
           </div>
-          <div class="carousel-item" data-caption="G12424">
+          <div class="carousel-item" data-caption="Xin loi Chihuahua">
             <img src="anh11.jpg" alt="Khoảnh khắc 3" />
           </div>
-          <div class="carousel-item" data-caption="241">
+          <div class="carousel-item" data-caption="Chicho">
             <img src="anh12.jpg" alt="Khoảnh khắc 4" />
           </div>
-          <div class="carousel-item" data-caption="fe">
+          <div class="carousel-item" data-caption="Skybydy toilet">
             <img src="anh13.jpg" alt="Khoảnh khắc 5" />
           </div>
-          <div class="carousel-item" data-caption="ef">
+          <div class="carousel-item" data-caption="Nhìn cái đ gì ?">
             <img src="anh14.jpg" alt="Khoảnh khắc 6" />
           </div>
-          <div class="carousel-item" data-caption="Đưqf">
+          <div class="carousel-item" data-caption="Chihihihihihihi">
             <img src="anh15.jpg" alt="Khoảnh khắc 7" />
+          </div>
+          <div class="carousel-item" data-caption="Xấu">
+            <img src="anh201.jpg" alt="Khoảnh khắc 8" />
+          </div>
+          <div class="carousel-item" data-caption="Thằn lằn bám kính">
+            <img src="anh202.jpg" alt="Khoảnh khắc 9" />
+          </div>
+          <div class="carousel-item" data-caption="Đao">
+            <img src="anh203.jpg" alt="Khoảnh khắc 10" />
           </div>
         </div>
 
@@ -1647,7 +4087,7 @@
     <!-- Thanh nút lật trang trước / sau ở dưới đáy -->
     <div class="nav-bar" id="navBar">
       <button type="button" class="nav-btn" id="prevBtn">← Trang trước</button>
-      <span class="page-num" id="pageNum">01 / 05</span>
+      <span class="page-num" id="pageNum">01 / 07</span>
       <button type="button" class="nav-btn" id="nextBtn">Trang sau →</button>
     </div>
 
@@ -1695,51 +4135,200 @@
       </div>
 
     </section>
-    <!-- ================= TRANG 5: CẢM ƠN CHIHUAHUA VÌ TẤT CẢ ================= -->
-    <section class="slide gratitude-slide" data-slide="4">
+    <!-- ================= TRANG 5: CHAPTER 04 RECAP ================= -->
+    <section class="slide recap-video-slide" data-slide="4">
       <header class="page-head">
-        <span class="page-tag">CHAPTER 04</span>
-        <h2 class="serif page-title">Cảm ơn Chihuahua vì tất cả 💌</h2>
+        <span class="page-tag">CHAPTER 04 · RECAP</span>
+        <h2 class="serif page-title">Tam Đảo với Linh Chiii 💗</h2>
+      </header>
+      <p class="recap-video-intro">Một chút kỷ niệm và thật nhiều yêu thương mọi người gửi đến Linh Chi.</p>
+      <!-- Đặt clip recap trong thư mục dự án với tên vid4.mp4 -->
+      <div class="video-strip recap-video-card" data-video="vid4.mp4" data-title="Chapter 04 · Recap">
+        <video src="vid4.mp4#t=0.1" muted playsinline preload="metadata"></video>
+        <div class="strip-overlay">
+          <span class="strip-play-icon">▶</span>
+          <span class="strip-label">RECAP · VIDEO 04</span>
+        </div>
+      </div>
+      <p class="video-tap-hint">Chạm vào video để xem toàn màn hình ✨</p>
+    </section>
+
+    <!-- ================= TRANG 6: CẢM ƠN CHIHUAHUA VÌ TẤT CẢ ================= -->
+    <section class="slide gratitude-slide" data-slide="5">
+      <button class="finale-back-btn" id="finaleBackBtn" type="button">← Quay lại</button>
+      <header class="finale-top-header">
+        <span class="finale-kicker">✨ SPECIAL WISHES ✨</span>
+        <h2 class="serif finale-title">Hello Linh Chi 🌸</h2>
+        <p class="finale-subtitle">Gâu gâu gâu gâu gâu gâu</p>
       </header>
 
-      <p class="gratitude-intro">Chạm vào từng tấm thiệp để mở lời nhắn nhé!</p>
+      <div class="named-bubbles-stage" id="namedBubblesStage" aria-label="Năm bong bóng lời chúc">
+        <div class="bubble-particle-field" id="bubbleParticleField" aria-hidden="true"></div>
+        <span class="orbit-ring orbit-ring-outer" aria-hidden="true"></span>
+        <span class="orbit-ring orbit-ring-inner" aria-hidden="true"></span>
+        <span class="finale-decoration finale-star-one" aria-hidden="true">✦</span>
+        <span class="finale-decoration finale-star-two" aria-hidden="true">✿</span>
+        <span class="finale-decoration finale-star-three" aria-hidden="true">♡</span>
+        <span class="finale-decoration finale-star-four" aria-hidden="true">✦</span>
 
-      <div class="message-board" aria-label="Năm lời nhắn dành cho Linh Chi">
-        <button class="message-card" type="button" aria-expanded="false" data-images="anh16.jpg">
-          <span aria-hidden="true">🌷</span>
-          <span class="message-title">YoungQ on the mic</span>
-          <span class="message-cue">Chạm để mở</span>
-          <span class="message-copy">Chúc cậu tuổi mới luôn vui vẻ, bình an và gặp thật nhiều điều dễ thương nha!</span>
-        </button>
-
-        <button class="message-card" type="button" aria-expanded="false" data-images="anh17.jpg">
-          <span aria-hidden="true">✨</span>
-          <span class="message-title">Điều quý nhất</span>
-          <span class="message-cue">Chạm để mở</span>
-          <span class="message-copy">Cảm ơn cậu vì luôn đem tiếng cười và năng lượng ấm áp đến cho mọi người.</span>
-        </button>
-
-        <button class="message-card" type="button" aria-expanded="false" data-images="anh18.jpg">
-          <span aria-hidden="true">💖</span>
-          <span class="message-title">Gửi Linh Chi</span>
-          <span class="message-cue">Chạm để mở</span>
-          <span class="message-copy">Mong mọi ước mơ của cậu đều dần thành hiện thực. Tụi mình luôn cổ vũ cậu!</span>
-        </button>
-
-        <button class="message-card" type="button" aria-expanded="false" data-images="anh19.jpg">
-          <span aria-hidden="true">🫶</span>
-          <span class="message-title">Cảm ơn vì...</span>
-          <span class="message-cue">Chạm để mở</span>
+        <button class="wish-bubble bubble-kien" type="button" aria-expanded="false" aria-label="Mở lời nhắn của Kiên"
+          data-images="anh19.jpg">
+          <svg class="heart-bubble-shape" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="heartGlassKien" x1="16%" y1="8%" x2="88%" y2="88%">
+                <stop stop-color="#fff" stop-opacity=".8" />
+                <stop offset=".36" stop-color="#ffb6d1" stop-opacity=".54" />
+                <stop offset=".74" stop-color="#ff6f9f" stop-opacity=".3" />
+                <stop offset="1" stop-color="#fff" stop-opacity=".48" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M50 92C42 84 12 62 6 43 0 23 14 8 31 11 40 12 47 20 50 27 53 20 60 12 69 11 86 8 100 23 94 43 88 62 58 84 50 92Z"
+              fill="url(#heartGlassKien)" stroke="rgba(255,255,255,.92)" stroke-width="2" />
+            <path d="M17 31C20 21 30 17 39 21" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="3"
+              stroke-linecap="round" />
+            <circle cx="40" cy="22" r="2.4" fill="rgba(255,255,255,.92)" />
+            <path d="M47 90l3 7 3-7" fill="rgba(255,183,210,.6)" stroke="rgba(255,255,255,.8)" stroke-width="1" />
+          </svg>
+          <span class="message-title">Kien Le</span>
           <span class="message-copy">Cảm ơn vì đã là chính cậu, thật chân thành, đáng mến và luôn biết quan tâm.</span>
         </button>
 
-        <button class="message-card" type="button" aria-expanded="false" data-images="anh20.jpg">
-          <span aria-hidden="true">🎂</span>
-          <span class="message-title">Tuổi mới rực rỡ</span>
-          <span class="message-cue">Chạm để mở</span>
+        <button class="wish-bubble bubble-minh" type="button" aria-expanded="false" aria-label="Mở lời nhắn của Minh"
+          data-images="anh16.jpg">
+          <svg class="heart-bubble-shape" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="heartGlassMinh" x1="16%" y1="8%" x2="88%" y2="88%">
+                <stop stop-color="#fff" stop-opacity=".8" />
+                <stop offset=".36" stop-color="#ffb6d1" stop-opacity=".54" />
+                <stop offset=".74" stop-color="#ff6f9f" stop-opacity=".3" />
+                <stop offset="1" stop-color="#fff" stop-opacity=".48" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M50 92C42 84 12 62 6 43 0 23 14 8 31 11 40 12 47 20 50 27 53 20 60 12 69 11 86 8 100 23 94 43 88 62 58 84 50 92Z"
+              fill="url(#heartGlassMinh)" stroke="rgba(255,255,255,.92)" stroke-width="2" />
+            <path d="M17 31C20 21 30 17 39 21" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="3"
+              stroke-linecap="round" />
+            <circle cx="40" cy="22" r="2.4" fill="rgba(255,255,255,.92)" />
+            <path d="M47 90l3 7 3-7" fill="rgba(255,183,210,.6)" stroke="rgba(255,255,255,.8)" stroke-width="1" />
+          </svg>
+          <span class="message-title">YoungQ</span>
+          <span class="message-copy">Chúc cậu tuổi mới luôn vui vẻ, bình an và gặp thật nhiều điều dễ thương nha!</span>
+        </button>
+
+        <button class="wish-bubble bubble-ngan" type="button" aria-expanded="false" aria-label="Mở lời nhắn của Ngân"
+          data-images="anh17.jpg">
+          <svg class="heart-bubble-shape" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="heartGlassNgan" x1="16%" y1="8%" x2="88%" y2="88%">
+                <stop stop-color="#fff" stop-opacity=".8" />
+                <stop offset=".36" stop-color="#ffb6d1" stop-opacity=".54" />
+                <stop offset=".74" stop-color="#ff6f9f" stop-opacity=".3" />
+                <stop offset="1" stop-color="#fff" stop-opacity=".48" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M50 92C42 84 12 62 6 43 0 23 14 8 31 11 40 12 47 20 50 27 53 20 60 12 69 11 86 8 100 23 94 43 88 62 58 84 50 92Z"
+              fill="url(#heartGlassNgan)" stroke="rgba(255,255,255,.92)" stroke-width="2" />
+            <path d="M17 31C20 21 30 17 39 21" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="3"
+              stroke-linecap="round" />
+            <circle cx="40" cy="22" r="2.4" fill="rgba(255,255,255,.92)" />
+            <path d="M47 90l3 7 3-7" fill="rgba(255,183,210,.6)" stroke="rgba(255,255,255,.8)" stroke-width="1" />
+          </svg>
+          <span class="message-title">Nganthien</span>
+          <span class="message-copy">Cảm ơn cậu vì luôn đem tiếng cười và năng lượng ấm áp đến cho mọi người.</span>
+        </button>
+
+        <button class="wish-bubble bubble-quy" type="button" aria-expanded="false" aria-label="Mở lời nhắn của Quý"
+          data-images="anh18.jpg">
+          <svg class="heart-bubble-shape" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="heartGlassQuy" x1="16%" y1="8%" x2="88%" y2="88%">
+                <stop stop-color="#fff" stop-opacity=".8" />
+                <stop offset=".36" stop-color="#ffb6d1" stop-opacity=".54" />
+                <stop offset=".74" stop-color="#ff6f9f" stop-opacity=".3" />
+                <stop offset="1" stop-color="#fff" stop-opacity=".48" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M50 92C42 84 12 62 6 43 0 23 14 8 31 11 40 12 47 20 50 27 53 20 60 12 69 11 86 8 100 23 94 43 88 62 58 84 50 92Z"
+              fill="url(#heartGlassQuy)" stroke="rgba(255,255,255,.92)" stroke-width="2" />
+            <path d="M17 31C20 21 30 17 39 21" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="3"
+              stroke-linecap="round" />
+            <circle cx="40" cy="22" r="2.4" fill="rgba(255,255,255,.92)" />
+            <path d="M47 90l3 7 3-7" fill="rgba(255,183,210,.6)" stroke="rgba(255,255,255,.8)" stroke-width="1" />
+          </svg>
+          <span class="message-title">Tminh</span>
+          <span class="message-copy">Mong mọi ước mơ của cậu đều dần thành hiện thực. Tụi mình luôn cổ vũ cậu!</span>
+        </button>
+
+        <button class="wish-bubble bubble-huy" type="button" aria-expanded="false" aria-label="Mở lời nhắn của Huy"
+          data-images="anh20.jpg">
+          <svg class="heart-bubble-shape" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="heartGlassHuy" x1="16%" y1="8%" x2="88%" y2="88%">
+                <stop stop-color="#fff" stop-opacity=".8" />
+                <stop offset=".36" stop-color="#ffb6d1" stop-opacity=".54" />
+                <stop offset=".74" stop-color="#ff6f9f" stop-opacity=".3" />
+                <stop offset="1" stop-color="#fff" stop-opacity=".48" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M50 92C42 84 12 62 6 43 0 23 14 8 31 11 40 12 47 20 50 27 53 20 60 12 69 11 86 8 100 23 94 43 88 62 58 84 50 92Z"
+              fill="url(#heartGlassHuy)" stroke="rgba(255,255,255,.92)" stroke-width="2" />
+            <path d="M17 31C20 21 30 17 39 21" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="3"
+              stroke-linecap="round" />
+            <circle cx="40" cy="22" r="2.4" fill="rgba(255,255,255,.92)" />
+            <path d="M47 90l3 7 3-7" fill="rgba(255,183,210,.6)" stroke="rgba(255,255,255,.8)" stroke-width="1" />
+          </svg>
+          <span class="message-title">Huy Đo</span>
           <span class="message-copy">Chúc cậu có một ngày sinh nhật ngập tràn yêu thương và thật nhiều kỷ niệm
             đẹp!</span>
         </button>
+      </div>
+
+      <div class="finale-wish-tracker" id="finaleWishTracker" aria-live="polite">
+        <span class="tracker-dot" aria-hidden="true"></span>
+        <span>Đã mở <strong id="openedWishCount">0</strong> / 5</span>
+      </div>
+    </section>
+
+    <!-- ================= TRANG 7: LỜI CHÚC SINH NHẬT ================= -->
+    <section class="slide birthday-finale-slide" data-slide="6">
+      <button class="finale-back-btn birthday-back-btn" id="birthdayBackBtn" type="button">← Quay lại lời chúc</button>
+      <span class="birthday-orbit birthday-orbit-outer" aria-hidden="true"></span>
+      <span class="birthday-orbit birthday-orbit-inner" aria-hidden="true"></span>
+      <span class="birthday-decoration birthday-star-top" aria-hidden="true">✦</span>
+      <span class="birthday-decoration birthday-heart-top" aria-hidden="true">♡</span>
+      <span class="birthday-decoration birthday-flower-left" aria-hidden="true">✿</span>
+      <span class="birthday-decoration birthday-heart-low" aria-hidden="true">♡</span>
+      <span class="birthday-decoration birthday-star-right" aria-hidden="true">✦</span>
+      <span class="birthday-decoration birthday-star-low" aria-hidden="true">✧</span>
+      <span class="birthday-firework firework-left" aria-hidden="true"></span>
+      <span class="birthday-firework firework-right" aria-hidden="true"></span>
+      <span class="birthday-firework firework-top" aria-hidden="true"></span>
+      <span class="birthday-firework firework-low" aria-hidden="true"></span>
+      <span class="birthday-firework firework-mid-right" aria-hidden="true"></span>
+      <span class="birthday-firework firework-bottom-right" aria-hidden="true"></span>
+      <span class="birthday-firework firework-upper-left" aria-hidden="true"></span>
+      <span class="birthday-firework firework-upper-right" aria-hidden="true"></span>
+
+      <div class="birthday-card">
+        <div class="birthday-cake-line">
+          <span aria-hidden="true">✨</span>
+          <div class="birthday-cake" aria-hidden="true">🎂</div>
+          <span aria-hidden="true">✨</span>
+        </div>
+        <h1 class="serif birthday-title">Happy Birthday</h1>
+        <h2 class="serif birthday-name">Linh Chi 🌸</h2>
+        <p class="birthday-message">Tuổi mười chín rạng ngời sắc hoa
+          Linh Chi sinh nhật chan hòa niềm vui.
+          Chúc cho mọi chuyện thuận xuôi,
+          Thanh xuân rực rỡ, nụ cười luôn tươi! 🎂</p>
+        <figure class="birthday-photo-frame">
+          <img src="anh204.jpg" alt="Ảnh Linh Chi" />
+        </figure>
       </div>
     </section>
   </main>
@@ -1748,7 +4337,7 @@
     <section class="wish-modal-panel" role="dialog" aria-modal="true" aria-labelledby="wishModalTitle">
       <header class="wish-modal-header">
         <div>
-          <span class="page-tag">ĐÔI LỜI GỬI ĐẾN CHICHO</span>
+          <span class="page-tag">MỘT LỜI NHẮN DÀNH CHO LINH CHI</span>
           <h2 class="serif wish-modal-title" id="wishModalTitle"></h2>
         </div>
         <button class="wish-modal-close" id="closeWishModal" type="button" aria-label="Đóng lời chúc">×</button>
@@ -1757,6 +4346,7 @@
       <p class="wish-modal-message" id="wishModalMessage"></p>
       <div class="wish-gallery" id="wishGallery" aria-label="Ảnh trong lời chúc"></div>
     </section>
+    <p class="wish-modal-hint" aria-live="polite">Đọc xong rồi đóng thiệp để mở lời chúc khác 💌</p>
   </div>
   <!-- Khung xem video toàn màn hình -->
   <div class="video-modal" id="videoModal">
