@@ -522,9 +522,13 @@ function updateWishProgress() {
 
 function updateWishModalHint() {
   const totalWishBubbles = document.querySelectorAll(".wish-bubble").length;
+  const messageNeedsScroll = wishModalMessage.scrollHeight > wishModalMessage.clientHeight + 2;
+  const isTouchDevice = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
   if (wishMessageTypingComplete && !activeWishMessageRead) {
-    wishModalHint.textContent = "Cuộn hết lời nhắn để đọc trọn lá thư 💌";
+    wishModalHint.textContent = messageNeedsScroll && isTouchDevice
+      ? "Vuốt lên xuống trong khung lời nhắn để đọc hết 💌"
+      : "Cuộn hết lời nhắn để đọc trọn lá thư 💌";
   } else if (openedWishCards.size < totalWishBubbles) {
     wishModalHint.textContent = "Đọc xong rồi đóng thư để mở lời chúc tiếp theo";
   } else if (fullyReadWishCards.size < totalWishBubbles) {
@@ -590,6 +594,9 @@ function typeWishMessage(message) {
 }
 
 wishModalMessage.addEventListener("scroll", markActiveWishReadIfComplete, { passive: true });
+["touchstart", "touchmove", "touchend"].forEach((eventName) => {
+  wishModalMessage.addEventListener(eventName, (event) => event.stopPropagation(), { passive: true });
+});
 
 function addBubblePopEffect(bubble, variant = "") {
   const bubbleRect = bubble.getBoundingClientRect();
