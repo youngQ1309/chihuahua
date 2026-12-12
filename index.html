@@ -3047,7 +3047,11 @@
       }
 
       .wish-modal-message {
+        max-height: min(24vh, 180px);
         max-height: min(24dvh, 180px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
         padding: 11px 12px;
         font-size: clamp(12px, 3.3vw, 14px);
         line-height: 1.58;
@@ -3061,8 +3065,22 @@
         gap: 8px;
       }
 
+      .wish-photo {
+        box-sizing: border-box;
+        padding: 0;
+        overflow: hidden;
+        border: 0;
+        border-radius: 16px;
+        background: transparent;
+      }
+
       .wish-photo img {
-        max-height: 28dvh;
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        border-radius: inherit;
+        object-fit: cover;
       }
 
       .wish-gallery-empty {
@@ -3091,6 +3109,7 @@
       }
 
       .wish-modal-message {
+        max-height: 20vh;
         max-height: 20dvh;
       }
 
