@@ -5,12 +5,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Phạm Thị Linh Chi</title>
-  <meta name="description" content="Một món quà sinh nhật nhỏ gửi đến Linh Chi, cùng thật nhiều kỷ niệm và lời chúc yêu thương." />
+  <meta name="description"
+    content="Một món quà sinh nhật nhỏ gửi đến Linh Chi, cùng thật nhiều kỷ niệm và lời chúc yêu thương." />
   <link rel="canonical" href="https://hltm19092007-jpg.github.io/lchi/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Phạm Thị Linh Chi" />
   <meta property="og:title" content="Phạm Thị Linh Chi" />
-  <meta property="og:description" content="Một món quà sinh nhật nhỏ gửi đến Linh Chi, cùng thật nhiều kỷ niệm và lời chúc yêu thương." />
+  <meta property="og:description"
+    content="Một món quà sinh nhật nhỏ gửi đến Linh Chi, cùng thật nhiều kỷ niệm và lời chúc yêu thương." />
   <meta property="og:url" content="https://hltm19092007-jpg.github.io/lchi/" />
   <meta property="og:image" content="https://hltm19092007-jpg.github.io/lchi/anh1.jpg" />
   <meta property="og:image:secure_url" content="https://hltm19092007-jpg.github.io/lchi/anh1.jpg" />
@@ -20,7 +22,8 @@
   <meta property="og:image:alt" content="Linh Chi cùng bạn bè" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Phạm Thị Linh Chi" />
-  <meta name="twitter:description" content="Một món quà sinh nhật nhỏ gửi đến Linh Chi, cùng thật nhiều kỷ niệm và lời chúc yêu thương." />
+  <meta name="twitter:description"
+    content="Một món quà sinh nhật nhỏ gửi đến Linh Chi, cùng thật nhiều kỷ niệm và lời chúc yêu thương." />
   <meta name="twitter:image" content="https://hltm19092007-jpg.github.io/lchi/anh1.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1951,56 +1954,77 @@
     }
 
     .wish-modal-message {
-      padding: 14px 16px;
-      border: 1.5px solid #ffd0dc;
+      position: relative;
+      z-index: 2;
+      flex: 0 1 auto;
+      width: 100%;
+      min-height: 0;
+      max-height: 28dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      margin: 0;
+      padding: clamp(13px, 3vw, 18px);
+      border: 1px solid rgba(255, 190, 210, .72);
       border-radius: 16px;
+      background: linear-gradient(150deg, rgba(255, 255, 255, .98), rgba(255, 249, 252, .96));
+      box-shadow: 0 8px 20px rgba(102, 52, 72, .1), inset 0 1px 0 rgba(255, 255, 255, .98);
+      color: #553246;
+      font-size: clamp(13px, 3.5vw, 15px);
+      font-weight: 700;
+      line-height: 1.65;
+      text-align: left;
+      overflow-wrap: anywhere;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      scrollbar-width: thin;
+      scrollbar-color: #f49aba transparent;
+    }
+
+    .wish-modal-message::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .wish-modal-message::-webkit-scrollbar-thumb {
+      border-radius: 99px;
+      background: rgba(244, 154, 186, .58);
+    }
+
+    .wish-gallery {
+      position: relative;
+      z-index: 2;
+      flex: 0 1 auto;
+      width: 100%;
+      min-height: 100px;
+      max-height: min(38dvh, 320px);
+      padding: 10px;
+      gap: 10px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      border-radius: 16px;
+      background: rgba(255, 240, 245, .78);
+    }
+
+    .wish-photo {
+      border: 3px solid #ffffff;
+      border-radius: 12px;
       background: #ffffff;
-      color: var(--text-cute);
-      font-size: 14px;
-      line-height: 1.55;
+      box-shadow: 0 4px 12px rgba(74, 32, 48, 0.1);
     }
 
-    @media (max-width: 480px) {
-      .wish-modal {
-        padding: 12px;
-      }
-
-      .wish-modal-panel {
-        width: 100%;
-        height: auto;
-        max-height: 90dvh;
-        gap: 10px;
-        padding: 14px;
-        border: 2px solid #ffffff;
-        border-radius: 22px;
-        box-shadow: 0 18px 44px rgba(20, 5, 12, 0.3);
-      }
-
-      .wish-gallery {
-        min-height: 200px;
-        max-height: 52dvh;
-        padding: 8px;
-        border-radius: 14px;
-        background: #fff5f8;
-      }
-
-      .wish-photo {
-        border: 3px solid #ffffff;
-        border-radius: 12px;
-        background: #ffffff;
-        box-shadow: 0 4px 12px rgba(74, 32, 48, 0.1);
-      }
-
-      .wish-photo img {
-        width: 100%;
-        height: auto;
-        border-radius: 8px;
-      }
-
-      .wish-gallery-empty {
-        min-height: 170px;
-      }
+    .wish-photo img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
     }
+
+    .wish-gallery-empty {
+      min-height: 170px;
+    }
+
 
     /* Trang 5 lấy bố cục bong bóng lời chúc làm điểm nhấn */
     .gratitude-slide {
@@ -2425,32 +2449,53 @@
     }
 
     .finale-wish-tracker {
+      position: relative;
       z-index: 2;
-      display: inline-flex;
+      display: flex;
+      flex: 0 0 auto;
+      flex-direction: column;
       align-items: center;
-      gap: 8px;
-      min-height: 38px;
-      padding: 7px 16px;
-      border: 1px solid rgba(255, 255, 255, 0.96);
+      align-self: center;
+      gap: 6px;
+      min-height: 0;
+      margin: 0 auto;
+      padding: 7px 16px 8px;
+      border: 1px solid rgba(255, 255, 255, .96);
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.83);
+      background: rgba(255, 255, 255, .86);
       color: #6e4053;
       font-size: 11px;
       font-weight: 700;
-      box-shadow: 0 5px 16px rgba(218, 105, 145, 0.14);
+      line-height: 1.2;
+      box-shadow: 0 5px 16px rgba(218, 105, 145, .14);
+    }
+
+    .tracker-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     .tracker-dot {
-      width: 11px;
-      height: 11px;
+      width: 9px;
+      height: 9px;
+      border: 1px solid #ffb3c6;
       border-radius: 50%;
-      background: #ffc0d2;
-      box-shadow: 0 0 0 4px rgba(255, 192, 210, 0.22);
+      background: #ffd6e4;
+      transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), background .3s ease, box-shadow .3s ease;
+    }
+
+    .tracker-dot.done {
+      border-color: #ff5c8a;
+      background: #ff5c8a;
+      transform: scale(1.22);
+      box-shadow: 0 0 8px rgba(255, 77, 121, .45);
     }
 
     .finale-wish-tracker.complete .tracker-dot {
+      border-color: #ff5c8a;
       background: #ff5c8a;
-      box-shadow: 0 0 0 4px rgba(255, 92, 138, 0.18);
     }
 
     .magazine-shell.finale-mode .nav-bar {
@@ -2488,9 +2533,10 @@
     .wish-modal-panel {
       position: relative;
       z-index: 2;
+      box-sizing: border-box;
       width: min(92vw, 560px);
       height: auto;
-      max-height: 90dvh;
+      max-height: min(90dvh, calc(100dvh - 112px));
       align-items: stretch;
       justify-content: flex-start;
       gap: 14px;
@@ -2582,7 +2628,7 @@
 
     .wish-open-firework {
       position: absolute;
-      z-index: 1;
+      z-index: 4;
       width: 0;
       height: 0;
       pointer-events: none;
@@ -2599,19 +2645,19 @@
       border-radius: 50%;
       box-shadow: 0 0 14px rgba(255, 113, 165, 0.72);
       transform: translate(-50%, -50%) scale(0.25);
-      animation: wishTapRing 0.58s ease-out both;
+      animation: wishTapRing 0.52s ease-out both;
     }
 
     .wish-open-firework i {
       position: absolute;
       top: -3px;
       left: -3px;
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: #ff6598;
       box-shadow: 0 0 9px rgba(255, 255, 255, 0.9);
-      animation: wishTapSpark 0.86s cubic-bezier(0.14, 0.72, 0.2, 1) var(--spark-delay, 0ms) both;
+      animation: wishTapSpark 0.72s cubic-bezier(0.14, 0.72, 0.2, 1) var(--spark-delay, 0ms) both;
     }
 
     .wish-open-firework i:nth-child(4n) {
@@ -2782,15 +2828,24 @@
 
       100% {
         opacity: 0;
-        transform: rotate(var(--spark-angle)) translateY(-68px) scale(0.12);
+        transform: rotate(var(--spark-angle)) translateY(-82px) scale(0.12);
       }
     }
 
     .wish-modal-header {
+      position: relative;
+      flex: 0 0 auto;
       width: 100%;
+      min-height: 54px;
+      padding: 0 36px 7px;
       z-index: 2;
       justify-content: center;
+      align-items: center;
       text-align: center;
+    }
+
+    .wish-modal-header>div {
+      width: 100%;
     }
 
     .wish-modal-title {
@@ -2812,41 +2867,64 @@
     }
 
     .wish-modal-message {
+      box-sizing: border-box;
+      flex: 0 1 auto;
       width: 100%;
+      min-height: 0;
       z-index: 2;
-      max-height: 28dvh;
+      max-height: min(28dvh, 300px);
+      overflow-x: hidden;
       overflow-y: auto;
       margin: 0;
-      padding: clamp(12px, 3vw, 16px);
-      border: 0;
-      border-radius: 14px 14px 8px 8px;
-      background: linear-gradient(150deg, rgba(255, 255, 255, 0.98), rgba(255, 249, 252, 0.96));
-      box-shadow: 0 10px 24px rgba(102, 52, 72, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      padding: clamp(13px, 3vw, 18px);
+      border: 1px solid rgba(255, 190, 210, .72);
+      border-radius: 16px;
+      background: linear-gradient(150deg, rgba(255, 255, 255, .98), rgba(255, 249, 252, .96));
+      box-shadow: 0 8px 20px rgba(102, 52, 72, .1), inset 0 1px 0 rgba(255, 255, 255, .98);
       color: #553246;
-      font-size: 13px;
+      font-size: clamp(13px, 3.5vw, 15px);
       font-weight: 700;
-      line-height: 1.5;
+      line-height: 1.65;
       text-align: left;
-      overscroll-behavior: contain;
+      overflow-wrap: anywhere;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
       scrollbar-width: thin;
       scrollbar-color: #f49aba transparent;
     }
 
+    .wish-modal-message::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .wish-modal-message::-webkit-scrollbar-thumb {
+      border-radius: 99px;
+      background: rgba(244, 154, 186, .58);
+    }
+
     .wish-gallery {
+      box-sizing: border-box;
+      position: relative;
       z-index: 2;
-      flex: 1 1 auto;
+      flex: 0 1 auto;
       width: 100%;
-      min-height: 120px;
-      max-height: 42dvh;
+      min-height: 80px;
+      max-height: min(38dvh, 320px);
       padding: 10px;
       gap: 10px;
+      overflow-x: hidden;
       overflow-y: auto;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
       border-radius: 16px;
-      background: #fff0f5;
+      background: rgba(255, 240, 245, .78);
     }
 
     .wish-photo {
       width: 100%;
+      margin: 0;
       border: 2px solid #ffffff;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.88);
@@ -2938,21 +3016,14 @@
       padding: clamp(14px, 4vw, 24px);
     }
 
-    .wish-modal.wishes-complete .wish-modal-message {
-      max-height: 28dvh;
-    }
-
-    .wish-modal.wishes-complete .wish-gallery {
-      max-height: min(38dvh, 320px);
-    }
-
     @media (max-width: 480px) {
       .wish-modal {
         padding: 10px;
       }
 
       .wish-modal-panel {
-        width: 100%;
+        width: min(94vw, 560px);
+        height: auto;
         max-height: min(82dvh, calc(100dvh - 120px));
         gap: 8px;
         padding: clamp(12px, 3.6vw, 16px);
@@ -2977,12 +3048,14 @@
 
       .wish-modal-message {
         max-height: min(24dvh, 180px);
-        padding: 10px 12px;
-        font-size: clamp(12px, 3.3vw, 13px);
+        padding: 11px 12px;
+        font-size: clamp(12px, 3.3vw, 14px);
+        line-height: 1.58;
       }
 
       .wish-gallery {
-        min-height: clamp(88px, 16dvh, 120px);
+        flex: 0 1 auto;
+        min-height: 80px;
         max-height: min(32dvh, 250px);
         padding: 7px;
         gap: 8px;
@@ -3010,13 +3083,6 @@
         padding: clamp(12px, 3.6vw, 16px);
       }
 
-      .wish-modal.wishes-complete .wish-modal-message {
-        max-height: min(24dvh, 180px);
-      }
-
-      .wish-modal.wishes-complete .wish-gallery {
-        max-height: min(32dvh, 250px);
-      }
     }
 
     @media (max-width: 480px) and (max-height: 620px) {
@@ -3030,16 +3096,9 @@
 
       .wish-gallery {
         min-height: 70px;
-        max-height: 25dvh;
+        max-height: 24dvh;
       }
 
-      .wish-modal.wishes-complete .wish-modal-message {
-        max-height: 20dvh;
-      }
-
-      .wish-modal.wishes-complete .wish-gallery {
-        max-height: 25dvh;
-      }
     }
 
     .wish-modal-message.typing::after {
@@ -3086,6 +3145,10 @@
       transform: translate(-50%, -50%);
     }
 
+    .bubble-pop-burst.head-open-burst {
+      z-index: 10;
+    }
+
     .bubble-pop-burst::before {
       content: "";
       position: absolute;
@@ -3118,6 +3181,25 @@
     .bubble-pop-burst i:nth-child(4n) {
       width: 5px;
       height: 9px;
+      border-radius: 3px;
+    }
+
+    .bubble-pop-burst.head-open-burst::before {
+      border-color: rgba(255, 255, 255, .98);
+      box-shadow: 0 0 20px rgba(255, 113, 165, .82);
+      animation-duration: .74s;
+    }
+
+    .bubble-pop-burst.head-open-burst i {
+      width: 8px;
+      height: 8px;
+      box-shadow: 0 0 12px rgba(255, 255, 255, .96);
+      animation-duration: .72s;
+    }
+
+    .bubble-pop-burst.head-open-burst i:nth-child(4n) {
+      width: 5px;
+      height: 10px;
       border-radius: 3px;
     }
 
@@ -3925,6 +4007,1124 @@
         animation-delay: 0ms !important;
       }
     }
+
+
+    /* Trang Tam Đảo: video được hé lộ qua màn sương nhẹ, chạy tốt trên điện thoại. */
+    .tamdao-slide {
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      padding: 32px 18px 70px;
+      background: var(--birthday-page-background);
+    }
+
+    .tamdao-slide .page-head {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .tamdao-intro {
+      margin: 0;
+      color: #845365;
+      font-size: clamp(12px, 3.5vw, 15px);
+      text-align: center;
+    }
+
+    .tamdao-stage {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 260px;
+      max-height: 68vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: 26px;
+      background: linear-gradient(145deg, #f7e9ee, #e7d6e4 50%, #faedf2);
+      box-shadow: 0 18px 42px rgba(117, 48, 78, .16);
+      isolation: isolate;
+    }
+
+    .tamdao-video-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: inherit;
+      background: #241a22;
+    }
+
+    .tamdao-video-wrap video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #171319;
+    }
+
+    .tamdao-fs-btn,
+    .tamdao-reset-btn {
+      position: absolute;
+      z-index: 4;
+      bottom: 12px;
+      padding: 9px 13px;
+      border: 1px solid rgba(255, 255, 255, .7);
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(67, 31, 49, .66);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      cursor: pointer;
+    }
+
+    .tamdao-fs-btn {
+      right: 12px;
+    }
+
+    .tamdao-reset-btn {
+      left: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .35s ease;
+    }
+
+    .tamdao-video-wrap.revealed .tamdao-reset-btn {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+
+    /* Năm lời chúc dùng nhân vật chibi thay cho trái tim, giữ nguyên thư, ảnh và bộ đếm. */
+    .finale-top-header {
+      width: 100%;
+    }
+
+    .finale-title {
+      max-width: min(92vw, 520px);
+      margin-inline: auto;
+      font-size: clamp(23px, 6.2vw, 32px);
+    }
+
+    .finale-subtitle {
+      width: 100%;
+      max-width: min(90vw, 520px);
+      margin: 5px auto 0;
+      color: #89576b;
+      font-size: clamp(11px, 3.3vw, 14px);
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .wish-bubble {
+      width: clamp(88px, 22vw, 116px);
+      height: clamp(136px, 33vw, 160px);
+      aspect-ratio: auto;
+      flex-direction: column;
+      overflow: visible;
+      animation-duration: 5.8s;
+    }
+
+    .wish-figure {
+      position: relative;
+      width: 100%;
+      height: 104px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      transform-origin: 50% 96%;
+    }
+
+    .chibi-head {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      margin-bottom: -6px;
+      border: 3px solid #fff;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fff, #ffe9f0);
+      font-size: 36px;
+      line-height: 1;
+      box-shadow: 0 4px 12px rgba(141, 64, 94, .16);
+      transform-origin: 50% 88%;
+      animation: chibiNod 3.1s ease-in-out infinite alternate;
+    }
+
+    .chibi-head::before,
+    .chibi-head::after {
+      position: absolute;
+      z-index: 1;
+      top: -11px;
+      width: 15px;
+      height: 23px;
+      border: 2px solid rgba(255, 255, 255, .96);
+      border-radius: 78% 78% 42% 42%;
+      background: linear-gradient(90deg, var(--chibi-ear, #ffc3d8) 0 27%, #fff0f5 30% 70%, var(--chibi-ear, #ffc3d8) 73%);
+      box-shadow: 0 2px 5px rgba(115, 55, 82, .12);
+      content: "";
+      pointer-events: none;
+    }
+
+    .chibi-head::before {
+      left: 5px;
+      transform: rotate(-19deg);
+    }
+
+    .chibi-head::after {
+      right: 5px;
+      transform: rotate(19deg);
+    }
+
+    .chibi-body {
+      position: relative;
+      width: 46px;
+      height: 39px;
+      border: 2px solid rgba(255, 255, 255, .96);
+      border-radius: 17px 17px 13px 13px;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, .28), transparent 58%),
+        radial-gradient(circle at 50% 25%, #fff 0 2px, transparent 2.7px),
+        var(--chibi-color, #8ad5c5);
+      box-shadow: inset 0 -5px 0 rgba(80, 45, 70, .09), 0 3px 7px rgba(96, 53, 74, .09);
+      transform-origin: 50% 18%;
+      animation: chibiBodyBounce 1.8s ease-in-out infinite;
+    }
+
+    .chibi-body::before,
+    .chibi-body::after {
+      position: absolute;
+      top: 7px;
+      width: 13px;
+      height: 26px;
+      border: 2px solid rgba(255, 255, 255, .9);
+      border-radius: 99px;
+      background: var(--chibi-color, #8ad5c5);
+      content: "";
+      transform-origin: 50% 12%;
+    }
+
+    .chibi-body::before {
+      left: -9px;
+      transform: rotate(18deg);
+      animation: chibiWaveLeft 1.15s ease-in-out infinite alternate;
+    }
+
+    .chibi-body::after {
+      right: -9px;
+      transform: rotate(-18deg);
+      animation: chibiWaveRight 1.3s ease-in-out -.35s infinite alternate;
+    }
+
+    .chibi-feet {
+      display: flex;
+      gap: 9px;
+      margin-top: -1px;
+    }
+
+    .chibi-feet i {
+      width: 14px;
+      height: 8px;
+      border: 1.5px solid #fff;
+      border-radius: 8px;
+      background: #8b5067;
+      transform-origin: 50% 0;
+      animation: chibiFeetKick .76s ease-in-out infinite alternate;
+    }
+
+    .chibi-feet i:last-child {
+      animation-delay: -.38s;
+    }
+
+    .bubble-kien {
+      --chibi-color: #70d6b4;
+      --chibi-ear: #5fc6a2;
+    }
+
+    .bubble-minh {
+      --chibi-color: #82cffa;
+      --chibi-ear: #73b6e8;
+    }
+
+    .bubble-ngan {
+      --chibi-color: #fb829f;
+      --chibi-ear: #f26b90;
+    }
+
+    .bubble-quy {
+      --chibi-color: #f4c86c;
+      --chibi-ear: #e7ad4c;
+    }
+
+    .bubble-huy {
+      --chibi-color: #b8a0f3;
+      --chibi-ear: #a38be3;
+    }
+
+    .wish-bubble .message-title {
+      bottom: 0;
+      font-size: 10px;
+    }
+
+    .wish-bubble.is-opening .wish-figure {
+      transform: translateY(-6px) scale(1.12);
+      transition: transform .42s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .wish-bubble.is-popping .wish-figure {
+      animation: chibiPop .58s cubic-bezier(.2, .7, .3, 1) var(--pop-delay, 0ms) both;
+    }
+
+    @keyframes chibiNod {
+      from {
+        transform: translateY(1px) rotate(-3deg);
+      }
+
+      to {
+        transform: translateY(-1px) rotate(3deg);
+      }
+    }
+
+    @keyframes chibiBodyBounce {
+
+      0%,
+      100% {
+        transform: translateY(0) scaleY(1);
+      }
+
+      50% {
+        transform: translateY(-2px) scaleY(1.045);
+      }
+    }
+
+    @keyframes chibiWaveLeft {
+      from {
+        transform: rotate(18deg);
+      }
+
+      to {
+        transform: rotate(-30deg) translateY(-2px);
+      }
+    }
+
+    @keyframes chibiWaveRight {
+      from {
+        transform: rotate(-18deg);
+      }
+
+      to {
+        transform: rotate(32deg) translateY(-2px);
+      }
+    }
+
+    @keyframes chibiFeetKick {
+      from {
+        transform: translateY(0) rotate(-3deg);
+      }
+
+      to {
+        transform: translateY(-3px) rotate(8deg);
+      }
+    }
+
+    @keyframes chibiPop {
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      45% {
+        opacity: 1;
+        transform: scale(1.3) rotate(7deg);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(.18) rotate(-14deg);
+      }
+    }
+
+    .bubble-particle {
+      border-radius: 50%;
+      clip-path: none;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .98) 0 10%, rgba(255, 255, 255, .68) 19%, rgba(255, 184, 211, .47) 58%, rgba(255, 117, 168, .19) 100%);
+    }
+
+    .bubble-particle::after {
+      position: absolute;
+      top: 20%;
+      left: 22%;
+      width: 22%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .9);
+      content: "";
+    }
+
+    .gratitude-slide .finale-wish-tracker {
+      margin-bottom: 2px;
+    }
+
+    .tamdao-video-wrap video::-webkit-media-controls-enclosure {
+      border-radius: 0;
+    }
+
+    @media (max-width:520px) {
+      .tamdao-slide {
+        gap: 8px;
+        padding: 30px 12px 68px;
+      }
+
+      .tamdao-stage {
+        min-height: 240px;
+        max-height: 62vh;
+        border-radius: 20px;
+      }
+
+      .tamdao-fs-btn,
+      .tamdao-reset-btn {
+        bottom: 9px;
+        padding: 8px 10px;
+        font-size: 11px;
+      }
+
+      .wish-bubble {
+        width: clamp(82px, 24vw, 102px);
+        height: clamp(126px, 36vw, 146px);
+      }
+
+      .wish-figure {
+        height: 94px;
+      }
+
+      .chibi-head {
+        width: 48px;
+        height: 48px;
+        font-size: 32px;
+      }
+
+      .chibi-body {
+        width: 42px;
+        height: 34px;
+      }
+
+      .wish-bubble .message-title {
+        max-width: calc(100% + 12px);
+        padding: 3px 7px;
+        font-size: 9px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .chibi-head,
+      .chibi-head img.face-sticker,
+      .chibi-body,
+      .chibi-body::before,
+      .chibi-body::after,
+      .chibi-feet i,
+      .wish-bubble {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+
+      .tamdao-video-wrap,
+      .wish-bubble .wish-figure {
+        transition-duration: .01ms !important;
+      }
+    }
+
+
+    /* Album trang 2: hai cụm năm ảnh, vuốt ngang hoặc dùng mũi tên để đổi nhóm. */
+    .collage-slide {
+      gap: 8px;
+    }
+
+    .collage-slide .page-head {
+      width: 100%;
+      flex: 0 0 auto;
+      margin-bottom: 4px;
+    }
+
+    .friends-sub-bar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 7px;
+      padding: 4px 9px;
+      border: 1px solid rgba(255, 179, 198, .75);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .86);
+      box-shadow: 0 4px 12px rgba(255, 77, 121, .1);
+    }
+
+    .friends-sub-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .f-dot {
+      appearance: none;
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 99px;
+      background: #ffd1e0;
+      cursor: pointer;
+      transition: width .25s ease, background .25s ease;
+    }
+
+    .f-dot.active {
+      width: 17px;
+      background: var(--pink-accent);
+    }
+
+    .friends-sub-label {
+      min-width: 102px;
+      color: #7d4e5d;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .friends-sub-arrow {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--pink-accent);
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .friends-sub-arrow:disabled {
+      opacity: .35;
+      cursor: default;
+    }
+
+    .friends-slider-viewport {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .friends-slider-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform .48s cubic-bezier(.22, 1, .36, 1);
+      will-change: transform;
+    }
+
+    .friends-slider-track .scatter-board {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .friends-slider-track .polaroid {
+      cursor: zoom-in;
+      border: 1px solid rgba(255, 255, 255, .96);
+      background: rgba(255, 250, 252, .98);
+      box-shadow: 0 8px 18px rgba(111, 69, 86, .12), 0 2px 6px rgba(244, 126, 160, .08);
+      transition: transform .25s ease, box-shadow .25s ease, z-index 0s;
+    }
+
+    .friends-slider-track .polaroid:hover,
+    .friends-slider-track .polaroid:active {
+      box-shadow: 0 11px 22px rgba(111, 69, 86, .16), 0 3px 8px rgba(244, 126, 160, .11);
+    }
+
+    .friends-slider-track .polaroid img {
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+
+    /* Màn sương là lớp alpha trong suốt, không còn một tấm nền trắng đè lên video. */
+    .tamdao-stage {
+      overflow: visible;
+      border: 0;
+      border-radius: 24px;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .tamdao-video-wrap {
+      position: relative;
+      z-index: 2;
+      inset: auto;
+      width: 88%;
+      height: 82%;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, .94);
+      border-radius: 23px;
+      background: #f9edf2;
+      box-shadow: 0 18px 42px rgba(117, 48, 78, .18), 0 4px 10px rgba(255, 255, 255, .7);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(.965);
+      transition: opacity .82s ease .12s, transform .88s cubic-bezier(.2, .75, .2, 1) .12s, visibility 0s linear .94s;
+    }
+
+    .tamdao-video-wrap.revealed {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: scale(1);
+      transition: opacity .82s ease .12s, transform .88s cubic-bezier(.2, .75, .2, 1) .12s, visibility 0s;
+    }
+
+    .tamdao-video-wrap video {
+      object-fit: cover;
+    }
+
+    .tamdao-cloud-canvas {
+      position: absolute;
+      z-index: 6;
+      left: 0;
+      top: -28px;
+      width: 100%;
+      height: calc(100% + 52px);
+      overflow: hidden;
+      cursor: pointer;
+      touch-action: manipulation;
+      transform-origin: 50% 55%;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .55) 8%, #000 18%, #000 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .55) 8%, #000 18%, #000 100%);
+      animation: none;
+    }
+
+    .tamdao-mist-sheet {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      filter: blur(5px);
+      -webkit-filter: blur(5px);
+      backface-visibility: hidden;
+      transform-origin: 50% 50%;
+    }
+
+    .tamdao-slide.active .tamdao-cloud-canvas:not(.evaporating):not(.evaporated) .mist-sheet-1 {
+      will-change: transform, opacity;
+      opacity: .72;
+      animation: mistDriftOne 25s ease-in-out infinite alternate;
+    }
+
+    .tamdao-slide.active .tamdao-cloud-canvas:not(.evaporating):not(.evaporated) .mist-sheet-2 {
+      will-change: transform, opacity;
+      opacity: .5;
+      animation: mistDriftTwo 31s ease-in-out infinite alternate;
+    }
+
+    .tamdao-slide.active .tamdao-cloud-canvas:not(.evaporating):not(.evaporated) .mist-sheet-3 {
+      will-change: transform, opacity;
+      opacity: .34;
+      animation: mistDriftThree 22s ease-in-out infinite alternate;
+    }
+
+    .tamdao-slide.active .tamdao-cloud-canvas.evaporating {
+      will-change: transform, opacity;
+      animation: fogLiftAway 1.08s cubic-bezier(.2, .72, .22, 1) forwards;
+    }
+
+    .tamdao-cloud-canvas.evaporating .tamdao-mist-sheet {
+      animation-play-state: paused !important;
+    }
+
+    .tamdao-cloud-canvas.evaporated {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes mistDriftOne {
+      from {
+        transform: translate3d(-3%, 1.5%, 0) scale(1.055);
+        opacity: .66;
+      }
+
+      to {
+        transform: translate3d(2.6%, -1.6%, 0) scale(1.075);
+        opacity: .78;
+      }
+    }
+
+    @keyframes mistDriftTwo {
+      from {
+        transform: translate3d(2.8%, -1.4%, 0) scale(1.07);
+        opacity: .43;
+      }
+
+      to {
+        transform: translate3d(-2.6%, 1.4%, 0) scale(1.09);
+        opacity: .56;
+      }
+    }
+
+    @keyframes mistDriftThree {
+      from {
+        transform: translate3d(-2.4%, -1.2%, 0) scale(1.08);
+        opacity: .28;
+      }
+
+      to {
+        transform: translate3d(3%, 1.1%, 0) scale(1.1);
+        opacity: .4;
+      }
+    }
+
+    @keyframes fogLiftAway {
+      0% {
+        opacity: .94;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      58% {
+        opacity: .58;
+        transform: translate3d(1%, -7%, 0) scale(1.035);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate3d(-1%, -16%, 0) scale(1.07);
+      }
+    }
+
+    .tamdao-hint {
+      position: absolute;
+      z-index: 7;
+      top: 50%;
+      left: 50%;
+      max-width: 80%;
+      color: #87556a;
+      font-size: clamp(12px, 3.5vw, 15px);
+      font-weight: 700;
+      text-align: center;
+      text-shadow: 0 1px 10px #fff, 0 0 22px #fff;
+      pointer-events: none;
+      opacity: .82;
+      transform: translate(-50%, -50%);
+      transition: opacity .45s ease;
+    }
+
+    .tamdao-slide.is-revealing .tamdao-hint {
+      opacity: 0;
+    }
+
+    .tamdao-cloud-canvas:focus-visible {
+      outline: 2px solid #d95983;
+      outline-offset: -8px;
+      border-radius: 24px;
+    }
+
+    /* Gương mặt tạm hiện trong vòng đầu; thay các tệp mat-*.jpg để gắn mặt từng chibi. */
+    .chibi-head {
+      position: relative;
+      overflow: visible;
+      font-size: 0;
+      border: 4px solid #fff;
+      border-radius: 44% 53% 48% 50% / 44% 43% 57% 55%;
+      background: #fff;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, .72), 0 5px 11px rgba(67, 28, 44, .24);
+    }
+
+    .chibi-head img {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      height: 100%;
+      border-radius: 43% 52% 47% 51% / 43% 42% 56% 56%;
+      object-fit: cover;
+      object-position: center 43%;
+    }
+
+    /* Sticker đầu người đã tách nền: chỉ hiện khuôn mặt, tóc và viền trắng. */
+    .chibi-head.sticker-head {
+      width: 56px;
+      height: 56px;
+      margin-bottom: -10px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .chibi-head.sticker-head::before,
+    .chibi-head.sticker-head::after {
+      display: none;
+    }
+
+    .chibi-head img.face-sticker {
+      inset: auto auto 0 calc(50% - 4px);
+      width: clamp(56px, 16vw, 70px);
+      height: auto;
+      max-width: none;
+      border-radius: 0;
+      object-fit: contain;
+      object-position: center;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 3px 3px rgba(67, 28, 44, .2));
+    }
+
+    .face-placeholder {
+      color: #9d5470;
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    /* Thân người nhỏ gọn để cân với sticker đầu thật. */
+    .sticker-figure .chibi-head.sticker-head {
+      margin-bottom: -8px;
+    }
+
+    .sticker-figure .chibi-body {
+      width: 34px;
+      height: 31px;
+      border: 2px solid rgba(255, 255, 255, .98);
+      border-radius: 13px 13px 10px 10px;
+      background:
+        linear-gradient(180deg, #ffd9c9 0 14%, transparent 14%),
+        linear-gradient(145deg, rgba(255, 255, 255, .34), transparent 58%),
+        radial-gradient(circle at 50% 47%, rgba(255, 255, 255, .95) 0 1.5px, transparent 2px),
+        var(--chibi-color, #82cffa);
+      box-shadow: inset 0 -4px 0 rgba(80, 45, 70, .08), 0 3px 7px rgba(96, 53, 74, .12);
+    }
+
+    .sticker-figure .chibi-body::before,
+    .sticker-figure .chibi-body::after {
+      top: 6px;
+      width: 9px;
+      height: 18px;
+      border-width: 1.5px;
+      background: var(--chibi-color, #82cffa);
+    }
+
+    .sticker-figure .chibi-body::before {
+      left: -6px;
+      transform: rotate(22deg);
+    }
+
+    .sticker-figure .chibi-body::after {
+      right: -6px;
+      transform: rotate(-22deg);
+    }
+
+    .sticker-figure .chibi-feet {
+      gap: 6px;
+      margin-top: -1px;
+    }
+
+    .sticker-figure .chibi-feet i {
+      position: relative;
+      width: 8px;
+      height: 10px;
+      border: 0;
+      border-radius: 0 0 5px 5px;
+      background: #f3c5ad;
+      box-shadow: none;
+    }
+
+    .sticker-figure .chibi-feet i::after {
+      position: absolute;
+      bottom: -1px;
+      left: -2px;
+      width: 12px;
+      height: 5px;
+      border: 1px solid #fff;
+      border-radius: 99px;
+      background: #fff8fb;
+      box-shadow: 0 1px 3px rgba(80, 45, 70, .15);
+      content: "";
+    }
+
+    .chibi-runner {
+      position: absolute;
+      z-index: 9;
+      width: 108px;
+      height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      pointer-events: none;
+      transform-origin: 50% 82%;
+      will-change: transform;
+    }
+
+    .chibi-runner .wish-figure {
+      width: 100%;
+      height: 96px;
+      animation: chibiRunWaddle .3s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .chibi-runner.is-arriving .wish-figure {
+      animation: chibiLanding .42s cubic-bezier(.2, .75, .25, 1) both;
+    }
+
+    .chibi-runner .chibi-head {
+      animation: chibiNod 1.15s ease-in-out infinite alternate;
+    }
+
+    .chibi-runner .chibi-head.sticker-head {
+      animation: none;
+    }
+
+    .chibi-runner .chibi-head.sticker-head .face-sticker {
+      transform-origin: 50% 88%;
+      animation: stickerHeadWobble .24s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .chibi-runner.is-head-bursting .wish-figure {
+      animation: none;
+    }
+
+    .chibi-runner.is-head-bursting .chibi-head {
+      animation: chibiHeadLetterBurst .78s cubic-bezier(.2, .72, .22, 1) both;
+      will-change: transform, opacity, filter;
+    }
+
+    .chibi-runner.is-head-bursting .chibi-head.sticker-head .face-sticker {
+      animation: none;
+      transform: translateX(-50%);
+    }
+
+    .chibi-runner.is-head-bursting .chibi-body,
+    .chibi-runner.is-head-bursting .chibi-feet,
+    .chibi-runner.is-head-bursting .chibi-runner-name {
+      opacity: 0;
+      transition: opacity .18s ease .16s;
+    }
+
+    @keyframes chibiHeadLetterBurst {
+      0% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+
+      18% {
+        transform: scale(1.12) rotate(-8deg);
+      }
+
+      34% {
+        transform: scale(1.18) rotate(8deg);
+      }
+
+      50% {
+        transform: scale(1.34) rotate(-7deg);
+      }
+
+      68% {
+        opacity: 1;
+        transform: scale(1.65) rotate(5deg);
+      }
+
+      100% {
+        opacity: 0;
+        filter: blur(1.5px);
+        transform: scale(2.6) rotate(-10deg);
+      }
+    }
+
+    @keyframes stickerHeadWobble {
+      from {
+        transform: translateX(-50%) rotate(-4deg) translateY(-1px);
+      }
+
+      to {
+        transform: translateX(-50%) rotate(4deg) translateY(1px);
+      }
+    }
+
+    .chibi-runner .chibi-body {
+      animation-duration: .56s;
+    }
+
+    .chibi-runner .chibi-body::before {
+      animation-duration: .42s;
+    }
+
+    .chibi-runner .chibi-body::after {
+      animation-duration: .48s;
+    }
+
+    .chibi-runner .chibi-feet i {
+      animation-duration: .32s;
+    }
+
+    .chibi-runner-name {
+      margin-top: 2px;
+      padding: 2px 8px;
+      border: 1px solid #fff;
+      border-radius: 99px;
+      color: #733a52;
+      background: rgba(255, 255, 255, .9);
+      font-size: 9px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .wish-bubble.is-running-source {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      animation-play-state: paused !important;
+    }
+
+    .chibi-run-sparkle {
+      position: absolute;
+      z-index: 10;
+      pointer-events: none;
+      color: #f56b9a;
+      font-size: 15px;
+      text-shadow: 0 1px 8px #fff;
+      animation: runSparkleLift .66s ease-out forwards;
+    }
+
+    @keyframes runSparkleLift {
+      from {
+        opacity: .95;
+        transform: translate(-50%, -50%) scale(.55) rotate(-12deg);
+      }
+
+      to {
+        opacity: 0;
+        transform: translate(-50%, -32px) scale(1.25) rotate(18deg);
+      }
+    }
+
+    .chibi-runner.is-arriving {
+      animation: runnerArrive .3s cubic-bezier(.2, .9, .3, 1.2) both;
+    }
+
+    @keyframes chibiRunWaddle {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-4deg) scaleY(.95);
+      }
+
+      48% {
+        transform: translateY(-8px) rotate(5deg) scaleY(1.05);
+      }
+    }
+
+    @keyframes chibiLanding {
+      0% {
+        transform: translateY(-5px) rotate(8deg) scale(.78, 1.12);
+      }
+
+      38% {
+        transform: translateY(3px) rotate(-12deg) scale(1.1, .82);
+      }
+
+      68% {
+        transform: translateY(-4px) rotate(7deg) scale(.96, 1.08);
+      }
+
+      100% {
+        transform: translateY(0) rotate(0) scale(1);
+      }
+    }
+
+    @keyframes runnerArrive {
+      0% {
+        scale: .72;
+        rotate: 10deg;
+      }
+
+      42% {
+        scale: 1.16;
+        rotate: -12deg;
+      }
+
+      72% {
+        scale: .94;
+        rotate: 7deg;
+      }
+
+      100% {
+        scale: 1;
+        rotate: 0deg;
+      }
+    }
+
+    @media (max-width:520px) {
+      .collage-slide {
+        padding: 24px 12px 68px;
+      }
+
+      .friends-sub-bar {
+        gap: 6px;
+      }
+
+      .friends-sub-label {
+        min-width: 100px;
+        font-size: 9.5px;
+      }
+
+      .tamdao-video-wrap {
+        width: 92%;
+        height: 78%;
+      }
+
+      .tamdao-cloud-canvas {
+        top: -18px;
+        height: calc(100% + 36px);
+      }
+
+      .chibi-runner {
+        width: 94px;
+        height: 104px;
+      }
+
+      .chibi-runner .wish-figure {
+        height: 90px;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      .friends-slider-track,
+      .tamdao-video-wrap,
+      .tamdao-hint,
+      .tamdao-cloud-canvas,
+      .chibi-runner {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+
+      .tamdao-mist-sheet {
+        animation: none !important;
+        transform: none !important;
+        opacity: .48 !important;
+      }
+    }
   </style>
 </head>
 
@@ -4039,42 +5239,59 @@
       </div>
 
     </section>
-    <!-- ================= TRANG 2: LINH CHI & NHỮNG NGƯỜI BẠN ================= -->
+    <!-- ================= TRANG 2: LINH CHI & NHỮNG NGƯỜI BẠN (10 ẢNH LƯỚT NGANG) ================= -->
     <section class="slide collage-slide" data-slide="1">
       <header class="page-head">
         <span class="page-tag">CHAPTER 01</span>
         <h2 class="serif page-title">Linh Chi & Những người bạn 🫶</h2>
+        <div class="friends-sub-bar" id="friendsSubBar" aria-label="Chuyển nhóm ảnh">
+          <button type="button" class="friends-sub-arrow" id="friendsPrevPart" aria-label="Nhóm ảnh trước">‹</button>
+          <div class="friends-sub-dots">
+            <button type="button" class="f-dot active" data-part="0" aria-label="Nhóm ảnh 1"></button>
+            <button type="button" class="f-dot" data-part="1" aria-label="Nhóm ảnh 2"></button>
+          </div>
+          <span class="friends-sub-label" id="friendsSubLabel">Phần 1 / 2 · Ảnh 1–5</span>
+          <button type="button" class="friends-sub-arrow" id="friendsNextPart" aria-label="Nhóm ảnh sau">›</button>
+        </div>
       </header>
 
-      <div class="scatter-board">
-        <figure class="polaroid f-1">
-          <span class="mini-tape"></span>
-          <img src="anh4.jpg" alt="Nhóm bạn 1" />
-          <figcaption>Linh Chi và Kiên</figcaption>
-        </figure>
-
-        <figure class="polaroid f-2">
-          <img src="anh5.jpg" alt="Nhóm bạn 2" />
-          <figcaption>Linh Chi và những người bạn</figcaption>
-        </figure>
-
-        <figure class="polaroid f-3">
-          <span class="mini-tape"></span>
-          <img src="anh6.jpg" alt="Nhóm bạn 3" />
-          <figcaption>Tam Đảo lét goooo</figcaption>
-        </figure>
-
-        <figure class="polaroid f-4">
-          <img src="anh7.jpg" alt="Nhóm bạn 4" />
-          <figcaption>Xử bắn linh chi</figcaption>
-
-          </figcaption>
-        </figure>
-
-        <figure class="polaroid f-5">
-          <img src="anh8.jpg" alt="Nhóm bạn 5" />
-          <figcaption>2 mẹ con!</figcaption>
-        </figure>
+      <div class="friends-slider-viewport" id="friendsViewport" aria-label="Album 10 ảnh, vuốt ngang để chuyển nhóm">
+        <div class="friends-slider-track" id="friendsTrack">
+          <div class="scatter-board" aria-label="Năm ảnh đầu">
+            <figure class="polaroid f-1"><span class="mini-tape"></span><img src="anh4.jpg" alt="Nhóm bạn 1" />
+              <figcaption>Linh Chi và Kiên</figcaption>
+            </figure>
+            <figure class="polaroid f-2"><img src="anh5.jpg" alt="Nhóm bạn 2" />
+              <figcaption>Linh Chi và những người bạn</figcaption>
+            </figure>
+            <figure class="polaroid f-3"><span class="mini-tape"></span><img src="anh6.jpg" alt="Nhóm bạn 3" />
+              <figcaption>Tam Đảo lét goooo</figcaption>
+            </figure>
+            <figure class="polaroid f-4"><img src="anh7.jpg" alt="Nhóm bạn 4" />
+              <figcaption>Xử bắn Linh Chi</figcaption>
+            </figure>
+            <figure class="polaroid f-5"><img src="anh8.jpg" alt="Nhóm bạn 5" />
+              <figcaption>2 mẹ con!</figcaption>
+            </figure>
+          </div>
+          <div class="scatter-board" aria-label="Năm ảnh tiếp theo">
+            <figure class="polaroid f-1"><span class="mini-tape"></span><img src="anh16.jpg" alt="Nhóm bạn 6" />
+              <figcaption>Một kỷ niệm nữa ✨</figcaption>
+            </figure>
+            <figure class="polaroid f-2"><img src="anh17.jpg" alt="Nhóm bạn 7" />
+              <figcaption>Đi đâu cũng có nhau</figcaption>
+            </figure>
+            <figure class="polaroid f-3"><span class="mini-tape"></span><img src="anh201.jpg" alt="Nhóm bạn 8" />
+              <figcaption>Ngày vui của tụi mình</figcaption>
+            </figure>
+            <figure class="polaroid f-4"><img src="anh202.jpg" alt="Nhóm bạn 9" />
+              <figcaption>Thêm một tấm ảnh xinh</figcaption>
+            </figure>
+            <figure class="polaroid f-5"><img src="anh203.jpg" alt="Nhóm bạn 10" />
+              <figcaption>Luôn ở cạnh nhau 🫶</figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
     <!-- ================= TRANG 3: KHOẢNH KHẮC ĐÁNG YÊU (XẾP CHỒNG -> XOAY TRÒN 3D) ================= -->
@@ -4187,34 +5404,40 @@
       </div>
 
     </section>
-    <!-- ================= TRANG 5: CHAPTER 04 RECAP ================= -->
-    <section class="slide recap-video-slide" data-slide="4">
+    <!-- ================= TRANG 5: CHAPTER 04 · TAM ĐẢO ================= -->
+    <section class="slide tamdao-slide" data-slide="4">
       <header class="page-head">
         <span class="page-tag">CHAPTER 04 · RECAP</span>
         <h2 class="serif page-title">Tam Đảo với Linh Chiii 💗</h2>
       </header>
-      <p class="recap-video-intro">Một chút kỷ niệm và thật nhiều yêu thương mọi người gửi đến Linh Chi.</p>
-      <!-- Đặt clip recap trong thư mục dự án với tên vid4.mp4 -->
-      <div class="video-strip recap-video-card" data-video="vid4.mp4" data-title="Chapter 04 · Recap">
-        <video src="vid4.mp4#t=0.1" muted playsinline preload="metadata"></video>
-        <div class="strip-overlay">
-          <span class="strip-play-icon">▶</span>
-          <span class="strip-label">RECAP · VIDEO 04</span>
+      <p class="tamdao-intro">Chạm vào màn sương để mở lại thước phim của tụi mình.</p>
+      <div class="tamdao-stage" id="tamdaoStage">
+        <div class="tamdao-video-wrap" id="tamdaoVideoWrap">
+          <video id="tamdaoVideo" src="vid4.mp4" preload="metadata" playsinline></video>
+          <button class="tamdao-fs-btn" id="tamdaoFsBtn" type="button" aria-label="Xem video toàn màn hình">⛶ Toàn màn
+            hình</button>
+          <button class="tamdao-reset-btn" id="tamdaoResetBtn" type="button">↻ Mở lại màn sương</button>
+        </div>
+        <span class="tamdao-hint" id="tamdaoHint" aria-hidden="true">Chạm vào màn sương để khám phá ✨</span>
+        <div class="tamdao-cloud-canvas" id="tamdaoCloudCanvas" role="button" tabindex="0"
+          aria-label="Chạm để làm tan màn sương">
+          <canvas class="tamdao-mist-sheet mist-sheet-1" aria-hidden="true"></canvas>
+          <canvas class="tamdao-mist-sheet mist-sheet-2" aria-hidden="true"></canvas>
+          <canvas class="tamdao-mist-sheet mist-sheet-3" aria-hidden="true"></canvas>
         </div>
       </div>
-      <p class="video-tap-hint">Chạm vào video để xem toàn màn hình ✨</p>
     </section>
 
     <!-- ================= TRANG 6: CẢM ƠN CHIHUAHUA VÌ TẤT CẢ ================= -->
     <section class="slide gratitude-slide" data-slide="5">
       <button class="finale-back-btn" id="finaleBackBtn" type="button">← Quay lại</button>
       <header class="finale-top-header">
-        <span class="finale-kicker">✨ SPECIAL WISHES ✨</span>
-        <h2 class="serif finale-title">Hello Linh Chi 🌸</h2>
+        <span class="finale-kicker">CHAPTER 05 · SPECIAL WISHES</span>
+        <h2 class="serif finale-title">Cảm ơn Chihuahua vì tất cả 💗</h2>
         <p class="finale-subtitle">Gâu gâu gâu gâu gâu gâu</p>
       </header>
 
-      <div class="named-bubbles-stage" id="namedBubblesStage" aria-label="Năm bong bóng lời chúc">
+      <div class="named-bubbles-stage" id="namedBubblesStage" aria-label="Năm nhân vật chibi gửi lời chúc">
         <div class="bubble-particle-field" id="bubbleParticleField" aria-hidden="true"></div>
         <span class="orbit-ring orbit-ring-outer" aria-hidden="true"></span>
         <span class="orbit-ring orbit-ring-inner" aria-hidden="true"></span>
@@ -4222,118 +5445,48 @@
         <span class="finale-decoration finale-star-two" aria-hidden="true">✿</span>
         <span class="finale-decoration finale-star-three" aria-hidden="true">♡</span>
         <span class="finale-decoration finale-star-four" aria-hidden="true">✦</span>
+        <!-- mat-quy-sticker.png là khuôn mặt đã tách nền; thêm ảnh mặt cho các bạn còn lại khi có. -->
 
         <button class="wish-bubble bubble-kien" type="button" aria-expanded="false" aria-label="Mở lời nhắn của Kiên"
-          data-images="anh19.jpg">
-          <svg class="heart-bubble-shape" viewBox="0 0 100 100" aria-hidden="true">
-            <defs>
-              <linearGradient id="heartGlassKien" x1="16%" y1="8%" x2="88%" y2="88%">
-                <stop stop-color="#fff" stop-opacity=".8" />
-                <stop offset=".36" stop-color="#ffb6d1" stop-opacity=".54" />
-                <stop offset=".74" stop-color="#ff6f9f" stop-opacity=".3" />
-                <stop offset="1" stop-color="#fff" stop-opacity=".48" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M50 92C42 84 12 62 6 43 0 23 14 8 31 11 40 12 47 20 50 27 53 20 60 12 69 11 86 8 100 23 94 43 88 62 58 84 50 92Z"
-              fill="url(#heartGlassKien)" stroke="rgba(255,255,255,.92)" stroke-width="2" />
-            <path d="M17 31C20 21 30 17 39 21" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="3"
-              stroke-linecap="round" />
-            <circle cx="40" cy="22" r="2.4" fill="rgba(255,255,255,.92)" />
-            <path d="M47 90l3 7 3-7" fill="rgba(255,183,210,.6)" stroke="rgba(255,255,255,.8)" stroke-width="1" />
-          </svg>
+          data-images="anh201.jpg">
+          <span class="wish-figure" aria-hidden="true"><span class="chibi-head"><img src="mat-kien.jpg" alt="" /><span
+                class="face-placeholder">☺</span></span><span class="chibi-body"></span><span
+              class="chibi-feet"><i></i><i></i></span></span>
           <span class="message-title">Kien Le</span>
           <span class="message-copy">Cảm ơn vì đã là chính cậu, thật chân thành, đáng mến và luôn biết quan tâm.</span>
         </button>
 
         <button class="wish-bubble bubble-minh" type="button" aria-expanded="false" aria-label="Mở lời nhắn của Minh"
           data-images="anh16.jpg">
-          <svg class="heart-bubble-shape" viewBox="0 0 100 100" aria-hidden="true">
-            <defs>
-              <linearGradient id="heartGlassMinh" x1="16%" y1="8%" x2="88%" y2="88%">
-                <stop stop-color="#fff" stop-opacity=".8" />
-                <stop offset=".36" stop-color="#ffb6d1" stop-opacity=".54" />
-                <stop offset=".74" stop-color="#ff6f9f" stop-opacity=".3" />
-                <stop offset="1" stop-color="#fff" stop-opacity=".48" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M50 92C42 84 12 62 6 43 0 23 14 8 31 11 40 12 47 20 50 27 53 20 60 12 69 11 86 8 100 23 94 43 88 62 58 84 50 92Z"
-              fill="url(#heartGlassMinh)" stroke="rgba(255,255,255,.92)" stroke-width="2" />
-            <path d="M17 31C20 21 30 17 39 21" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="3"
-              stroke-linecap="round" />
-            <circle cx="40" cy="22" r="2.4" fill="rgba(255,255,255,.92)" />
-            <path d="M47 90l3 7 3-7" fill="rgba(255,183,210,.6)" stroke="rgba(255,255,255,.8)" stroke-width="1" />
-          </svg>
+          <span class="wish-figure sticker-figure" aria-hidden="true"><span class="chibi-head sticker-head"><img class="face-sticker" src="mat-quy-sticker.png" alt="" /></span><span class="chibi-body"></span><span
+              class="chibi-feet"><i></i><i></i></span></span>
           <span class="message-title">YoungQ</span>
           <span class="message-copy">Chúc cậu tuổi mới luôn vui vẻ, bình an và gặp thật nhiều điều dễ thương nha!</span>
         </button>
 
         <button class="wish-bubble bubble-ngan" type="button" aria-expanded="false" aria-label="Mở lời nhắn của Ngân"
           data-images="anh17.jpg">
-          <svg class="heart-bubble-shape" viewBox="0 0 100 100" aria-hidden="true">
-            <defs>
-              <linearGradient id="heartGlassNgan" x1="16%" y1="8%" x2="88%" y2="88%">
-                <stop stop-color="#fff" stop-opacity=".8" />
-                <stop offset=".36" stop-color="#ffb6d1" stop-opacity=".54" />
-                <stop offset=".74" stop-color="#ff6f9f" stop-opacity=".3" />
-                <stop offset="1" stop-color="#fff" stop-opacity=".48" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M50 92C42 84 12 62 6 43 0 23 14 8 31 11 40 12 47 20 50 27 53 20 60 12 69 11 86 8 100 23 94 43 88 62 58 84 50 92Z"
-              fill="url(#heartGlassNgan)" stroke="rgba(255,255,255,.92)" stroke-width="2" />
-            <path d="M17 31C20 21 30 17 39 21" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="3"
-              stroke-linecap="round" />
-            <circle cx="40" cy="22" r="2.4" fill="rgba(255,255,255,.92)" />
-            <path d="M47 90l3 7 3-7" fill="rgba(255,183,210,.6)" stroke="rgba(255,255,255,.8)" stroke-width="1" />
-          </svg>
+          <span class="wish-figure" aria-hidden="true"><span class="chibi-head"><img src="mat-ngan.jpg" alt="" /><span
+                class="face-placeholder">☺</span></span><span class="chibi-body"></span><span
+              class="chibi-feet"><i></i><i></i></span></span>
           <span class="message-title">Nganthien</span>
           <span class="message-copy">Cảm ơn cậu vì luôn đem tiếng cười và năng lượng ấm áp đến cho mọi người.</span>
         </button>
 
         <button class="wish-bubble bubble-quy" type="button" aria-expanded="false" aria-label="Mở lời nhắn của Quý"
-          data-images="anh18.jpg">
-          <svg class="heart-bubble-shape" viewBox="0 0 100 100" aria-hidden="true">
-            <defs>
-              <linearGradient id="heartGlassQuy" x1="16%" y1="8%" x2="88%" y2="88%">
-                <stop stop-color="#fff" stop-opacity=".8" />
-                <stop offset=".36" stop-color="#ffb6d1" stop-opacity=".54" />
-                <stop offset=".74" stop-color="#ff6f9f" stop-opacity=".3" />
-                <stop offset="1" stop-color="#fff" stop-opacity=".48" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M50 92C42 84 12 62 6 43 0 23 14 8 31 11 40 12 47 20 50 27 53 20 60 12 69 11 86 8 100 23 94 43 88 62 58 84 50 92Z"
-              fill="url(#heartGlassQuy)" stroke="rgba(255,255,255,.92)" stroke-width="2" />
-            <path d="M17 31C20 21 30 17 39 21" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="3"
-              stroke-linecap="round" />
-            <circle cx="40" cy="22" r="2.4" fill="rgba(255,255,255,.92)" />
-            <path d="M47 90l3 7 3-7" fill="rgba(255,183,210,.6)" stroke="rgba(255,255,255,.8)" stroke-width="1" />
-          </svg>
+          data-images="anh202.jpg">
+          <span class="wish-figure" aria-hidden="true"><span class="chibi-head"><img src="mat-minh.jpg" alt="" /><span
+                class="face-placeholder">☺</span></span><span class="chibi-body"></span><span
+              class="chibi-feet"><i></i><i></i></span></span>
           <span class="message-title">Tminh</span>
           <span class="message-copy">Mong mọi ước mơ của cậu đều dần thành hiện thực. Tụi mình luôn cổ vũ cậu!</span>
         </button>
 
         <button class="wish-bubble bubble-huy" type="button" aria-expanded="false" aria-label="Mở lời nhắn của Huy"
-          data-images="anh20.jpg">
-          <svg class="heart-bubble-shape" viewBox="0 0 100 100" aria-hidden="true">
-            <defs>
-              <linearGradient id="heartGlassHuy" x1="16%" y1="8%" x2="88%" y2="88%">
-                <stop stop-color="#fff" stop-opacity=".8" />
-                <stop offset=".36" stop-color="#ffb6d1" stop-opacity=".54" />
-                <stop offset=".74" stop-color="#ff6f9f" stop-opacity=".3" />
-                <stop offset="1" stop-color="#fff" stop-opacity=".48" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M50 92C42 84 12 62 6 43 0 23 14 8 31 11 40 12 47 20 50 27 53 20 60 12 69 11 86 8 100 23 94 43 88 62 58 84 50 92Z"
-              fill="url(#heartGlassHuy)" stroke="rgba(255,255,255,.92)" stroke-width="2" />
-            <path d="M17 31C20 21 30 17 39 21" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="3"
-              stroke-linecap="round" />
-            <circle cx="40" cy="22" r="2.4" fill="rgba(255,255,255,.92)" />
-            <path d="M47 90l3 7 3-7" fill="rgba(255,183,210,.6)" stroke="rgba(255,255,255,.8)" stroke-width="1" />
-          </svg>
+          data-images="anh203.jpg">
+          <span class="wish-figure" aria-hidden="true"><span class="chibi-head"><img src="mat-huy.jpg" alt="" /><span
+                class="face-placeholder">☺</span></span><span class="chibi-body"></span><span
+              class="chibi-feet"><i></i><i></i></span></span>
           <span class="message-title">Huy Đo</span>
           <span class="message-copy">Chúc cậu có một ngày sinh nhật ngập tràn yêu thương và thật nhiều kỷ niệm
             đẹp!</span>
@@ -4341,8 +5494,11 @@
       </div>
 
       <div class="finale-wish-tracker" id="finaleWishTracker" aria-live="polite">
-        <span class="tracker-dot" aria-hidden="true"></span>
-        <span>Đã mở <strong id="openedWishCount">0</strong> / 5</span>
+        <div class="tracker-dots" id="trackerDots" aria-hidden="true">
+          <span class="tracker-dot"></span><span class="tracker-dot"></span><span class="tracker-dot"></span>
+          <span class="tracker-dot"></span><span class="tracker-dot"></span>
+        </div>
+        <span>Đã đọc <strong id="openedWishCount">0</strong> / 5 lời chúc</span>
       </div>
     </section>
 
@@ -4395,7 +5551,8 @@
         <button class="wish-modal-close" id="closeWishModal" type="button" aria-label="Đóng lời chúc">×</button>
       </header>
 
-      <p class="wish-modal-message" id="wishModalMessage"></p>
+      <p class="wish-modal-message" id="wishModalMessage" tabindex="0" role="region"
+        aria-label="Lời nhắn, vuốt hoặc cuộn để đọc hết"></p>
       <div class="wish-gallery" id="wishGallery" aria-label="Ảnh trong lời chúc"></div>
     </section>
     <p class="wish-modal-hint" aria-live="polite">Đọc xong rồi đóng thiệp để mở lời chúc khác 💌</p>
